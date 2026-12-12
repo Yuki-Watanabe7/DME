@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Yuki-Watanabe7/DME/blob/develop/schemas/japan-fiscal-scenario-set-v1.schema.json",
+  "title": "Japan fiscal scenario set (japan-fiscal-scenario-set/1.0.0)",
+  "description": "人がレビューした explicit Scenario Assumption の集合と、それを実行する cell（scenario × model × horizon）の一覧。`dme japan-fiscal run` の入力で、`dme japan-fiscal validate-scenario-set` が検証する。FRE context を持たない（observed context は batch コマンドが FRE acceptance artifact から作る）。assumption の表記は scenario artifact（japan-fiscal-scenario-v1.schema.json）の assumptions[] と同じ。DME 側の実装は src/scenarios/japan_fiscal_scenario_set.jl。詳細は docs/adr/0030-japan-fiscal-batch-command.md。",
+  "x-contract-version": "japan-fiscal-scenario-set/1.0.0",
+  "x-semantic-invariants": [
+    "JSON object に同じキーを 2 回置かない（DME は重複キーを拒否する）。",
+    "scenarios[].scenario_id は一意。どの cell からも参照されない scenario は置かない。",
+    "scenarios[].assumptions[] の assumption_id は scenario 内で一意。concept も scenario 内で一意で、family の required_concepts ∪ optional_concepts に含まれる（japan_fiscal_family_spec）。",
+    "assumptions[].unit は concept の単位と一致し、direction は magnitude の符号（正: up・負: down・0: none）と一致する。magnitude_source に external_belief は使えない。",
+    "cells[] の (scenario_id, model, horizon) は一意で、scenario_id は scenarios[] にある。",
+    "必須概念の assumption が欠けた scenario は不正ではない。その cell は missing_required_assumption の rejection になり、欠けた assumption を 0 で補わない。cell が実行可能か（result / not_adopted / missing_required_assumption / conversion_not_implemented）は validate-scenario-set のレポートが示す。"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "set_id",
+    "name",
+    "notes",
+    "assumption_source",
+    "scenarios",
+    "cells"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "japan-fiscal-scenario-set/1.0.0"
+    },
+    "set_id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "assumption_source": {
+      "$ref": "#/$defs/assumptionSource"
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scenario"
+      }
+    },
+    "cells": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/cell"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$",
+      "description": "小文字・数字・ハイフン（先頭は英小文字、64 文字以下）。handoff bundle のファイル名と run manifest の path に使う。"
+    },
+    "assumptionSource": {
+      "type": "string",
+      "enum": [
+        "user",
+        "preset",
+        "fixture",
+        "analysis"
+      ],
+      "description": "assumption の出所。user（人が入力）・preset（DME が配布する既定集合）・fixture（テスト用の合成値）・analysis（分析で導いた値）。PAP の本番 run は user か preset を使う（PAP ADR 0019）。"
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario_id",
+        "family",
+        "name",
+        "notes",
+        "assumptions"
+      ],
+      "properties": {
+        "scenario_id": {
+          "$ref": "#/$defs/id"
+        },
+        "family": {
+          "$ref": "#/$defs/family"
+        },
+        "name": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          },
+          "description": "空でもよい（必須概念が欠けた cell は rejection になる）。"
+        }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario_id",
+        "model",
+        "horizon"
+      ],
+      "properties": {
+        "scenario_id": {
+          "$ref": "#/$defs/id"
+        },
+        "model": {
+          "$ref": "#/$defs/model"
+        },
+        "horizon": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "description": "評価する期数（モデルの期。四半期・年はモデルによる）。"
+        }
+      }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "RFC 8785 正準 JSON（またはファイルのバイト列）の SHA-256。"
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "low_growth_high_rates",
+        "fiscal_consolidation",
+        "financial_repression",
+        "high_growth_productivity",
+        "jgb_funding_cost"
+      ]
+    },
+    "model": {
+      "type": "string",
+      "enum": [
+        "ramsey",
+        "rbc",
+        "solow",
+        "islm",
+        "adas",
+        "new_keynesian",
+        "var",
+        "mundell_fleming",
+        "keen",
+        "sim",
+        "capex_credit_cycle"
+      ]
+    },
+    "assumptionConcept": {
+      "type": "string",
+      "enum": [
+        "growth_path",
+        "productivity_growth",
+        "policy_rate",
+        "long_rate_funding_condition",
+        "government_spending",
+        "tax",
+        "primary_balance",
+        "inflation",
+        "cb_jgb_absorption"
+      ]
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "up",
+        "down",
+        "none"
+      ]
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assumption_id",
+        "concept",
+        "direction",
+        "magnitude",
+        "magnitude_source",
+        "notes",
+        "unit"
+      ],
+      "properties": {
+        "assumption_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "concept": {
+          "$ref": "#/$defs/assumptionConcept"
+        },
+        "unit": {
+          "type": "string",
+          "description": "concept から導出される単位（#274 の assumption concept registry）。consumer は読み替えない。"
+        },
+        "magnitude": {
+          "type": "number",
+          "description": "明示的な数値。0 は『変化なし』の主張であり、未指定（assumption が存在しない）とは区別される。"
+        },
+        "direction": {
+          "$ref": "#/$defs/direction"
+        },
+        "magnitude_source": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "disclosed",
+            "derived",
+            "assumed_default"
+          ],
+          "description": "external_belief は受理しない（FRE の score が外部 belief を経由して magnitude へ入る経路を塞ぐ。H-04）。"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "description": "explicit Scenario Assumption 1 件（observed context ではない）。"
+    }
+  }
+}

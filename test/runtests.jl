@@ -66,6 +66,7 @@ const DME_TEST_FILES = [
     "test_japan_fiscal_scenario_schema.jl",
     "test_japan_fiscal_result.jl",
     "test_japan_fiscal_e2e.jl",
+    "test_japan_fiscal_batch.jl",
     "test_japan_fiscal_scenario_lab_demo.jl",
     "test_scenario_runner.jl",
     "test_scenario_serialization.jl",

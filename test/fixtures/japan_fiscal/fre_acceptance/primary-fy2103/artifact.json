@@ -1,0 +1,3745 @@
+{
+  "artifact_schema_version": "1.0.0",
+  "code_commit": "1e6edda19fa939ef2eefc812633c346706e4a489",
+  "double_run": {
+    "regime_digests": [
+      "d24c2b1770e29aebdc18c01f711e51f036cdd7cd4a98cbbbffc929ed87b0567f",
+      "d24c2b1770e29aebdc18c01f711e51f036cdd7cd4a98cbbbffc929ed87b0567f"
+    ],
+    "reproducible": true,
+    "runs": 2,
+    "semantic_digests": [
+      "3681b3d4603102a5c73ba9f63c4a94b3ee19633c851b064882f9b9b49d2da03d",
+      "3681b3d4603102a5c73ba9f63c4a94b3ee19633c851b064882f9b9b49d2da03d"
+    ]
+  },
+  "manifest": {
+    "artifact_schema_version": "1.0.0",
+    "as_of_basis": "latest_available",
+    "backend": "http",
+    "catalog_capture": {
+      "body_sha256": "7d0b68344462ddc8d143bb4967f9b3e67e1b8ce6976f7303236eea9b8295de48",
+      "etag": "\"synthetic-catalog\"",
+      "http_status": 200,
+      "page_count": 1,
+      "path": "/v1/catalog/fiscal-series",
+      "query": "country=JP&limit=100"
+    },
+    "country": "JP",
+    "data_provider_base_url_configured": true,
+    "edp_server_identity": {
+      "api_version": "v1",
+      "application_version": "synthetic-fixture",
+      "capture": {
+        "body_sha256": "983cd23c49123892a3421ddfe9f53c7a7ecfcfed5d29a087ff0d0cd75a52c887",
+        "etag": "\"synthetic-health\"",
+        "http_status": 200,
+        "page_count": 1,
+        "path": "/health",
+        "query": ""
+      },
+      "contract_version": "synthetic-fixture",
+      "reachable": true,
+      "read_only_auth_enabled": false,
+      "schema_version": "synthetic-fixture"
+    },
+    "input_digest": "dc43f2fbbbec7307c0bebff3dded2b91d3bae1276612d1991452e7729e780702",
+    "observations": [
+      {
+        "available_as_of": "2100-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2100-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.debt_outstanding",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "consolidated",
+          "coverage": "general_government_gross_debt",
+          "debt_basis": "gross",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1100.0,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2101-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.debt_outstanding",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "consolidated",
+          "coverage": "general_government_gross_debt",
+          "debt_basis": "gross",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1130.8,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2102-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.debt_outstanding",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "consolidated",
+          "coverage": "general_government_gross_debt",
+          "debt_basis": "gross",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1444.6535,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2103-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.debt_outstanding",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "consolidated",
+          "coverage": "general_government_gross_debt",
+          "debt_basis": "gross",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1542.2101,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2101-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.interest_expense",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "sna_interest_paid",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 8.9232,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2102-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.interest_expense",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "sna_interest_paid",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 30.9054,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2103-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.interest_expense",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "sna_interest_paid",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 10.454,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2101-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.revenue",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "sna_total_revenue",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 148.72,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2102-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.revenue",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "sna_total_revenue",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 154.5272,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2103-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.revenue",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "sna_total_revenue",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 149.3432,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2101-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.primary_balance",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "central_and_local_primary_balance",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "central_and_local",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": -2.827,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2102-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.primary_balance",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "central_and_local_primary_balance",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "central_and_local",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 11.3306,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2103-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.primary_balance",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "central_and_local_primary_balance",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "central_and_local",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": -29.6579,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2100-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2100-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.macro.nominal_gdp",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "sna_nominal_gdp_expenditure",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 550.0,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2101-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.macro.nominal_gdp",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "sna_nominal_gdp_expenditure",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 565.4,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2102-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.macro.nominal_gdp",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "sna_nominal_gdp_expenditure",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 566.5308,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2103-08-31",
+        "frequency": "fiscal_year",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.macro.nominal_gdp",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "sna_nominal_gdp_expenditure",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 593.1577,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2101-08-31",
+        "frequency": "quarterly",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.jgb.total_outstanding",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "unconsolidated",
+          "coverage": "jgb_and_fisc_loan_bonds",
+          "debt_basis": "gross",
+          "institutional_sector": "central_government",
+          "period_basis": "quarterly",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1017.72,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2102-08-31",
+        "frequency": "quarterly",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.jgb.total_outstanding",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "unconsolidated",
+          "coverage": "jgb_and_fisc_loan_bonds",
+          "debt_basis": "gross",
+          "institutional_sector": "central_government",
+          "period_basis": "quarterly",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1300.1882,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2103-08-31",
+        "frequency": "quarterly",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.jgb.total_outstanding",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "unconsolidated",
+          "coverage": "jgb_and_fisc_loan_bonds",
+          "debt_basis": "gross",
+          "institutional_sector": "central_government",
+          "period_basis": "quarterly",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1387.9891,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2101-08-31",
+        "frequency": "quarterly",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.boj.jgb_holdings",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "unconsolidated",
+          "coverage": "jgb_and_fisc_loan_bonds",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "monetary_authority",
+          "period_basis": "quarterly",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 356.202,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2102-08-31",
+        "frequency": "quarterly",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.boj.jgb_holdings",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "unconsolidated",
+          "coverage": "jgb_and_fisc_loan_bonds",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "monetary_authority",
+          "period_basis": "quarterly",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 416.0602,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2103-08-31",
+        "frequency": "quarterly",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.boj.jgb_holdings",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "unconsolidated",
+          "coverage": "jgb_and_fisc_loan_bonds",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "monetary_authority",
+          "period_basis": "quarterly",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 735.6342,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2101-08-31",
+        "frequency": "monthly",
+        "note": null,
+        "observation_date": "2101-07-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.policy.nominal_rate",
+        "source": "economic-data-provider:secondary_redistributor",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "uncollateralized_overnight_call_rate",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "monthly",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "ratio",
+        "value": 0.022,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2102-08-31",
+        "frequency": "monthly",
+        "note": null,
+        "observation_date": "2102-07-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.policy.nominal_rate",
+        "source": "economic-data-provider:secondary_redistributor",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "uncollateralized_overnight_call_rate",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "monthly",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "ratio",
+        "value": 0.03,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2103-08-31",
+        "frequency": "monthly",
+        "note": null,
+        "observation_date": "2103-07-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.policy.nominal_rate",
+        "source": "economic-data-provider:secondary_redistributor",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "uncollateralized_overnight_call_rate",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "monthly",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "ratio",
+        "value": -0.02,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2101-08-31",
+        "frequency": "quarterly",
+        "note": null,
+        "observation_date": "2101-07-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.expectations.inflation_1y",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "tankan_firms_general_prices_1y_ahead",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "quarterly",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "ratio",
+        "value": 0.02,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2102-08-31",
+        "frequency": "quarterly",
+        "note": null,
+        "observation_date": "2102-07-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.expectations.inflation_1y",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "tankan_firms_general_prices_1y_ahead",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "quarterly",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "ratio",
+        "value": 0.02,
+        "vintage_seq": 0
+      },
+      {
+        "available_as_of": "2103-08-31",
+        "frequency": "quarterly",
+        "note": null,
+        "observation_date": "2103-07-31",
+        "provider_quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.expectations.inflation_1y",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "tankan_firms_general_prices_1y_ahead",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "quarterly",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "ratio",
+        "value": 0.01,
+        "vintage_seq": 0
+      }
+    ],
+    "provider_id": "economic-data-provider:http",
+    "requested_vintage_basis": "latest_vintage",
+    "resolved_as_of": "2103-08-31",
+    "series_fetches": [
+      {
+        "capture": {
+          "body_sha256": "a04950c536bb1e3fa4a48bff990c0554fda3daa0ab958fca9af2f930dd375e3c",
+          "etag": "\"synthetic-jp.gov.debt_outstanding\"",
+          "http_status": 200,
+          "page_count": 1,
+          "path": "/v1/series/jp.gov.debt_outstanding",
+          "query": "vintage_basis=latest_vintage"
+        },
+        "catalog_availability": "available",
+        "observation_count": 4,
+        "outcome": "fetched",
+        "point_count": 4,
+        "semantics_version": "1.1.0",
+        "series_id": "jp.gov.debt_outstanding",
+        "vintage_capability": {
+          "as_released_supported": false,
+          "capability": "none",
+          "latest_vintage_supported": true,
+          "vintage_history_start": null
+        }
+      },
+      {
+        "capture": {
+          "body_sha256": "572cd4afe8ac3739db668b28d72c31143f28cd21a127b32fe50a4549d1eb3968",
+          "etag": "\"synthetic-jp.gov.interest_expense\"",
+          "http_status": 200,
+          "page_count": 1,
+          "path": "/v1/series/jp.gov.interest_expense",
+          "query": "vintage_basis=latest_vintage"
+        },
+        "catalog_availability": "available",
+        "observation_count": 3,
+        "outcome": "fetched",
+        "point_count": 3,
+        "semantics_version": "1.1.0",
+        "series_id": "jp.gov.interest_expense",
+        "vintage_capability": {
+          "as_released_supported": false,
+          "capability": "none",
+          "latest_vintage_supported": true,
+          "vintage_history_start": null
+        }
+      },
+      {
+        "capture": {
+          "body_sha256": "ac0877664b049fbb732b75ab9ea23a51a1abbf48f7a02921437bb1db6a0336bf",
+          "etag": "\"synthetic-jp.gov.revenue\"",
+          "http_status": 200,
+          "page_count": 1,
+          "path": "/v1/series/jp.gov.revenue",
+          "query": "vintage_basis=latest_vintage"
+        },
+        "catalog_availability": "available",
+        "observation_count": 3,
+        "outcome": "fetched",
+        "point_count": 3,
+        "semantics_version": "1.1.0",
+        "series_id": "jp.gov.revenue",
+        "vintage_capability": {
+          "as_released_supported": false,
+          "capability": "none",
+          "latest_vintage_supported": true,
+          "vintage_history_start": null
+        }
+      },
+      {
+        "capture": {
+          "body_sha256": "97bf2efbb2b0fdc9ce9d506793f5e1d45d8c604b7d304b1fc07a7b58bc8b3156",
+          "etag": "\"synthetic-jp.gov.primary_balance\"",
+          "http_status": 200,
+          "page_count": 1,
+          "path": "/v1/series/jp.gov.primary_balance",
+          "query": "vintage_basis=latest_vintage"
+        },
+        "catalog_availability": "available",
+        "observation_count": 3,
+        "outcome": "fetched",
+        "point_count": 3,
+        "semantics_version": "1.1.0",
+        "series_id": "jp.gov.primary_balance",
+        "vintage_capability": {
+          "as_released_supported": false,
+          "capability": "none",
+          "latest_vintage_supported": true,
+          "vintage_history_start": null
+        }
+      },
+      {
+        "capture": {
+          "body_sha256": "f58a646f85b98b6a0dea9c10a5491c0365bba2320a98ef1222b9db314ebd0b87",
+          "etag": "\"synthetic-jp.macro.nominal_gdp\"",
+          "http_status": 200,
+          "page_count": 1,
+          "path": "/v1/series/jp.macro.nominal_gdp",
+          "query": "vintage_basis=latest_vintage"
+        },
+        "catalog_availability": "available",
+        "observation_count": 4,
+        "outcome": "fetched",
+        "point_count": 4,
+        "semantics_version": "1.1.0",
+        "series_id": "jp.macro.nominal_gdp",
+        "vintage_capability": {
+          "as_released_supported": false,
+          "capability": "none",
+          "latest_vintage_supported": true,
+          "vintage_history_start": null
+        }
+      },
+      {
+        "capture": {
+          "body_sha256": "a46a756042536a9e8f3da5b8b18f121797f6fab55a36d1f81a1055a0748f3994",
+          "etag": "\"synthetic-jp.jgb.total_outstanding\"",
+          "http_status": 200,
+          "page_count": 1,
+          "path": "/v1/series/jp.jgb.total_outstanding",
+          "query": "vintage_basis=latest_vintage"
+        },
+        "catalog_availability": "available",
+        "observation_count": 3,
+        "outcome": "fetched",
+        "point_count": 3,
+        "semantics_version": "1.1.0",
+        "series_id": "jp.jgb.total_outstanding",
+        "vintage_capability": {
+          "as_released_supported": false,
+          "capability": "none",
+          "latest_vintage_supported": true,
+          "vintage_history_start": null
+        }
+      },
+      {
+        "capture": {
+          "body_sha256": "50a5012491dc1a7b4619b2fdaa48c1cdb5c59f0161affc14719b0d2aaf74c18a",
+          "etag": "\"synthetic-jp.boj.jgb_holdings\"",
+          "http_status": 200,
+          "page_count": 1,
+          "path": "/v1/series/jp.boj.jgb_holdings",
+          "query": "vintage_basis=latest_vintage"
+        },
+        "catalog_availability": "available",
+        "observation_count": 3,
+        "outcome": "fetched",
+        "point_count": 3,
+        "semantics_version": "1.1.0",
+        "series_id": "jp.boj.jgb_holdings",
+        "vintage_capability": {
+          "as_released_supported": false,
+          "capability": "none",
+          "latest_vintage_supported": true,
+          "vintage_history_start": null
+        }
+      },
+      {
+        "capture": {
+          "body_sha256": "7e046ce65046bc73e0fafaec106294c9c9b90358c416863ce8ffef0d3965de04",
+          "etag": "\"synthetic-jp.policy.nominal_rate\"",
+          "http_status": 200,
+          "page_count": 1,
+          "path": "/v1/series/jp.policy.nominal_rate",
+          "query": "vintage_basis=latest_vintage"
+        },
+        "catalog_availability": "available",
+        "observation_count": 3,
+        "outcome": "fetched",
+        "point_count": 3,
+        "semantics_version": "1.1.0",
+        "series_id": "jp.policy.nominal_rate",
+        "vintage_capability": {
+          "as_released_supported": false,
+          "capability": "none",
+          "latest_vintage_supported": true,
+          "vintage_history_start": null
+        }
+      },
+      {
+        "capture": {
+          "body_sha256": "755cb40edaa6bf112d083278bfb4a3dd211fe68f2b6aaab8b5f12cf6db97c616",
+          "etag": "\"synthetic-jp.expectations.inflation_1y\"",
+          "http_status": 200,
+          "page_count": 1,
+          "path": "/v1/series/jp.expectations.inflation_1y",
+          "query": "vintage_basis=latest_vintage"
+        },
+        "catalog_availability": "available",
+        "observation_count": 3,
+        "outcome": "fetched",
+        "point_count": 3,
+        "semantics_version": "1.1.0",
+        "series_id": "jp.expectations.inflation_1y",
+        "vintage_capability": {
+          "as_released_supported": false,
+          "capability": "none",
+          "latest_vintage_supported": true,
+          "vintage_history_start": null
+        }
+      }
+    ],
+    "unresolved_series": [],
+    "vintage_basis_note_ja": "current acceptance は vintage_basis=latest_vintage を明示する。「今わかっている最新の理解」を返すのが current の意味であり、AS_RELEASED（宣言系列のみの部分 backtest）へ silent fallback しない（issue #39）。"
+  },
+  "snapshot": {
+    "as_of": "2103-08-31",
+    "as_of_basis": "latest_available",
+    "constraint_pressure": {
+      "contributions": [
+        {
+          "contribution": 0.1866666756580923,
+          "dimension_id": "fiscal_space",
+          "dimension_score": 0.9333333782904615,
+          "normalized_weight": 0.2,
+          "weight": 0.2
+        },
+        {
+          "contribution": 0.1350000101153538,
+          "dimension_id": "debt_dynamics",
+          "dimension_score": 0.4500000337178461,
+          "normalized_weight": 0.3,
+          "weight": 0.3
+        },
+        {
+          "contribution": 0.1349999875719485,
+          "dimension_id": "jgb_absorption",
+          "dimension_score": 0.8999999171463233,
+          "normalized_weight": 0.15,
+          "weight": 0.15
+        },
+        {
+          "contribution": 0.0969999975143897,
+          "dimension_id": "monetary_fiscal_dominance",
+          "dimension_score": 0.969999975143897,
+          "normalized_weight": 0.1,
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.0,
+          "dimension_id": "interest_burden",
+          "dimension_score": 0.0,
+          "normalized_weight": 0.25,
+          "weight": 0.25
+        }
+      ],
+      "coverage": 1.0,
+      "dimensions_unavailable": [],
+      "dimensions_used": [
+        "debt_dynamics",
+        "fiscal_space",
+        "interest_burden",
+        "jgb_absorption",
+        "monetary_fiscal_dominance"
+      ],
+      "growth_support": "high",
+      "interpretation_note_ja": "constraint_pressure は「財政制約がどれだけ効いているか」の軸であり、regime archetype（制約が効いているときにどの経路で調整しているか）とは直交する。state=not_binding のとき primary=GROWTH_NORMALIZATION は「成長が制約を克服している」ことを意味しない——制約がテストされていないだけである。ここで使われている閾値はPhase 0.5の暫定値であり、歴史リプレイによる較正を経ていない。",
+      "is_binding": true,
+      "method": "weighted_dimension_pressure_v1",
+      "nominal_gdp_growth": 0.04699991597985487,
+      "pressure": 0.5536666708597844,
+      "state": "growth_absorbed",
+      "status": "ok",
+      "unavailable_reason": null
+    },
+    "country": "JP",
+    "dimensions": [
+      {
+        "band": "normal",
+        "confidence": 1.0,
+        "coverage": 1.0,
+        "dimension_id": "debt_dynamics",
+        "drivers": [
+          {
+            "band": "elevated",
+            "contribution": 0.25000003371784607,
+            "definition_id": "debt_to_gdp.gross_general_government.v3",
+            "effect": "increases_stress",
+            "metric_id": "debt_to_gdp",
+            "metric_status": "ok",
+            "normalized_weight": 0.3,
+            "score": 0.8333334457261536,
+            "unavailable_reason": null,
+            "unit": "ratio",
+            "value": 2.6000001348713844,
+            "weight": 0.3
+          },
+          {
+            "band": "severe",
+            "contribution": 0.2,
+            "definition_id": "primary_balance_to_gdp.central_local.v3",
+            "effect": "increases_stress",
+            "metric_id": "primary_balance_to_gdp",
+            "metric_status": "ok",
+            "normalized_weight": 0.2,
+            "score": 1.0,
+            "unavailable_reason": null,
+            "unit": "ratio",
+            "value": -0.05000002528838453,
+            "weight": 0.2
+          },
+          {
+            "band": "normal",
+            "contribution": 0.0,
+            "definition_id": "r_minus_g.effective_minus_nominal_gdp.v1",
+            "effect": "decreases_stress",
+            "metric_id": "r_minus_g",
+            "metric_status": "ok",
+            "normalized_weight": 0.5,
+            "score": 0.0,
+            "unavailable_reason": null,
+            "unit": "ratio",
+            "value": -0.03999993111278561,
+            "weight": 0.5
+          }
+        ],
+        "method": "weighted_band_mean_v1",
+        "planned_inputs": [],
+        "score": 0.4500000337178461,
+        "status": "ok",
+        "unavailable_reason": null
+      },
+      {
+        "band": "severe",
+        "confidence": 1.0,
+        "coverage": 1.0,
+        "dimension_id": "fiscal_space",
+        "drivers": [
+          {
+            "band": "severe",
+            "contribution": 0.6,
+            "definition_id": "primary_balance_to_gdp.central_local.v3",
+            "effect": "increases_stress",
+            "metric_id": "primary_balance_to_gdp",
+            "metric_status": "ok",
+            "normalized_weight": 0.6,
+            "score": 1.0,
+            "unavailable_reason": null,
+            "unit": "ratio",
+            "value": -0.05000002528838453,
+            "weight": 0.6
+          },
+          {
+            "band": "elevated",
+            "contribution": 0.3333333782904615,
+            "definition_id": "debt_to_gdp.gross_general_government.v3",
+            "effect": "decreases_stress",
+            "metric_id": "debt_to_gdp",
+            "metric_status": "ok",
+            "normalized_weight": 0.4,
+            "score": 0.8333334457261536,
+            "unavailable_reason": null,
+            "unit": "ratio",
+            "value": 2.6000001348713844,
+            "weight": 0.4
+          }
+        ],
+        "method": "weighted_band_mean_v1",
+        "planned_inputs": [],
+        "score": 0.9333333782904615,
+        "status": "ok",
+        "unavailable_reason": null
+      },
+      {
+        "band": "normal",
+        "confidence": 1.0,
+        "coverage": 1.0,
+        "dimension_id": "interest_burden",
+        "drivers": [
+          {
+            "band": "normal",
+            "contribution": 0.0,
+            "definition_id": "interest_to_revenue.general_government.v2",
+            "effect": "neutral",
+            "metric_id": "interest_to_revenue",
+            "metric_status": "ok",
+            "normalized_weight": 0.6,
+            "score": 0.0,
+            "unavailable_reason": null,
+            "unit": "ratio",
+            "value": 0.06999983929633222,
+            "weight": 0.6
+          },
+          {
+            "band": "normal",
+            "contribution": 0.0,
+            "definition_id": "effective_debt_rate.fy_average_debt.v3",
+            "effect": "neutral",
+            "metric_id": "effective_debt_rate",
+            "metric_status": "ok",
+            "normalized_weight": 0.4,
+            "score": 0.0,
+            "unavailable_reason": null,
+            "unit": "ratio",
+            "value": 0.006999984867069257,
+            "weight": 0.4
+          }
+        ],
+        "method": "weighted_band_mean_v1",
+        "planned_inputs": [],
+        "score": 0.0,
+        "status": "ok",
+        "unavailable_reason": null
+      },
+      {
+        "band": "severe",
+        "confidence": 1.0,
+        "coverage": 1.0,
+        "dimension_id": "jgb_absorption",
+        "drivers": [
+          {
+            "band": "elevated",
+            "contribution": 0.8999999171463233,
+            "definition_id": "boj_jgb_share.total_outstanding.v3",
+            "effect": "neutral",
+            "metric_id": "boj_jgb_share",
+            "metric_status": "ok",
+            "normalized_weight": 1.0,
+            "score": 0.8999999171463233,
+            "unavailable_reason": null,
+            "unit": "ratio",
+            "value": 0.5299999834292647,
+            "weight": 1.0
+          }
+        ],
+        "method": "weighted_band_mean_v1",
+        "planned_inputs": [
+          "auction_bid_to_cover",
+          "auction_tail",
+          "foreign_holdings",
+          "domestic_institution_holdings",
+          "maturity_structure",
+          "gross_issuance"
+        ],
+        "score": 0.8999999171463233,
+        "status": "ok",
+        "unavailable_reason": null
+      },
+      {
+        "band": "severe",
+        "confidence": 1.0,
+        "coverage": 1.0,
+        "dimension_id": "monetary_fiscal_dominance",
+        "drivers": [
+          {
+            "band": "severe",
+            "contribution": 0.7,
+            "definition_id": "real_policy_rate.expected_inflation_1y.v3",
+            "effect": "increases_stress",
+            "metric_id": "real_policy_rate",
+            "metric_status": "ok",
+            "normalized_weight": 0.7,
+            "score": 1.0,
+            "unavailable_reason": null,
+            "unit": "ratio",
+            "value": -0.03,
+            "weight": 0.7
+          },
+          {
+            "band": "elevated",
+            "contribution": 0.269999975143897,
+            "definition_id": "boj_jgb_share.total_outstanding.v3",
+            "effect": "decreases_stress",
+            "metric_id": "boj_jgb_share",
+            "metric_status": "ok",
+            "normalized_weight": 0.3,
+            "score": 0.8999999171463233,
+            "unavailable_reason": null,
+            "unit": "ratio",
+            "value": 0.5299999834292647,
+            "weight": 0.3
+          }
+        ],
+        "method": "weighted_band_mean_v1",
+        "planned_inputs": [
+          "real_jgb_yield",
+          "inflation",
+          "fx",
+          "boj_purchase_pace",
+          "policy_rate_repression_gap"
+        ],
+        "score": 0.969999975143897,
+        "status": "ok",
+        "unavailable_reason": null
+      }
+    ],
+    "metrics": [
+      {
+        "as_of": "2103-08-31",
+        "definition": {
+          "allow_period_mismatch": false,
+          "definition_id": "effective_debt_rate.fy_average_debt.v3",
+          "depends_on_metrics": [],
+          "formula": "interest_expense / ((debt[t] + debt[t-1]) / 2)",
+          "max_anchor_lag_periods": 1,
+          "max_period_gap_days": null,
+          "metric_id": "effective_debt_rate",
+          "required": [
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "sna_interest_paid",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "period_offset": 0,
+              "role": "interest_expense",
+              "series_id": "jp.gov.interest_expense",
+              "target_unit": "jpy_trillion"
+            },
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "consolidated",
+                "coverage": "general_government_gross_debt",
+                "debt_basis": "gross",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "market_value"
+              },
+              "period_offset": 0,
+              "role": "debt",
+              "series_id": "jp.gov.debt_outstanding",
+              "target_unit": "jpy_trillion"
+            },
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "consolidated",
+                "coverage": "general_government_gross_debt",
+                "debt_basis": "gross",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "market_value"
+              },
+              "period_offset": -1,
+              "role": "debt_prior",
+              "series_id": "jp.gov.debt_outstanding",
+              "target_unit": "jpy_trillion"
+            }
+          ],
+          "unit": "ratio",
+          "version": "3.1.0"
+        },
+        "dependencies": [],
+        "detail": null,
+        "inputs": [
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "sna_interest_paid",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "sna_interest_paid",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "interest_expense",
+            "series_id": "jp.gov.interest_expense",
+            "statistical_perimeter": {
+              "accounting_basis": "accrual",
+              "consolidation_basis": "consolidated",
+              "coverage": "sna_interest_paid",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "general_government",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "not_applicable"
+            },
+            "unit": "jpy_trillion",
+            "value": 10.454
+          },
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "consolidated",
+                "coverage": "general_government_gross_debt",
+                "debt_basis": "gross",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "market_value"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "consolidated",
+                "coverage": "general_government_gross_debt",
+                "debt_basis": "gross",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "market_value"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "debt",
+            "series_id": "jp.gov.debt_outstanding",
+            "statistical_perimeter": {
+              "accounting_basis": "not_applicable",
+              "consolidation_basis": "consolidated",
+              "coverage": "general_government_gross_debt",
+              "debt_basis": "gross",
+              "institutional_sector": "general_government",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "market_value"
+            },
+            "unit": "jpy_trillion",
+            "value": 1542.2101
+          },
+          {
+            "available_as_of": "2102-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2102-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "consolidated",
+                "coverage": "general_government_gross_debt",
+                "debt_basis": "gross",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "market_value"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "consolidated",
+                "coverage": "general_government_gross_debt",
+                "debt_basis": "gross",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "market_value"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "debt_prior",
+            "series_id": "jp.gov.debt_outstanding",
+            "statistical_perimeter": {
+              "accounting_basis": "not_applicable",
+              "consolidation_basis": "consolidated",
+              "coverage": "general_government_gross_debt",
+              "debt_basis": "gross",
+              "institutional_sector": "general_government",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "market_value"
+            },
+            "unit": "jpy_trillion",
+            "value": 1444.6535
+          }
+        ],
+        "observation_date": "2103-03-31",
+        "quality_flags": [],
+        "status": "ok",
+        "unavailable_reason": null,
+        "value": 0.006999984867069257
+      },
+      {
+        "as_of": "2103-08-31",
+        "definition": {
+          "allow_period_mismatch": false,
+          "definition_id": "nominal_gdp_growth.fy_yoy.v3",
+          "depends_on_metrics": [],
+          "formula": "gdp[t] / gdp[t-1] - 1",
+          "max_anchor_lag_periods": 0,
+          "max_period_gap_days": null,
+          "metric_id": "nominal_gdp_growth",
+          "required": [
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "period_offset": 0,
+              "role": "gdp",
+              "series_id": "jp.macro.nominal_gdp",
+              "target_unit": "jpy_trillion"
+            },
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "period_offset": -1,
+              "role": "gdp_prior",
+              "series_id": "jp.macro.nominal_gdp",
+              "target_unit": "jpy_trillion"
+            }
+          ],
+          "unit": "ratio",
+          "version": "3.0.0"
+        },
+        "dependencies": [],
+        "detail": null,
+        "inputs": [
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "gdp",
+            "series_id": "jp.macro.nominal_gdp",
+            "statistical_perimeter": {
+              "accounting_basis": "not_applicable",
+              "consolidation_basis": "not_applicable",
+              "coverage": "sna_nominal_gdp_expenditure",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "not_applicable",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "not_applicable"
+            },
+            "unit": "jpy_trillion",
+            "value": 593.1577
+          },
+          {
+            "available_as_of": "2102-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2102-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "gdp_prior",
+            "series_id": "jp.macro.nominal_gdp",
+            "statistical_perimeter": {
+              "accounting_basis": "not_applicable",
+              "consolidation_basis": "not_applicable",
+              "coverage": "sna_nominal_gdp_expenditure",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "not_applicable",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "not_applicable"
+            },
+            "unit": "jpy_trillion",
+            "value": 566.5308
+          }
+        ],
+        "observation_date": "2103-03-31",
+        "quality_flags": [],
+        "status": "ok",
+        "unavailable_reason": null,
+        "value": 0.04699991597985487
+      },
+      {
+        "as_of": "2103-08-31",
+        "definition": {
+          "allow_period_mismatch": false,
+          "definition_id": "r_minus_g.effective_minus_nominal_gdp.v1",
+          "depends_on_metrics": [
+            "effective_debt_rate",
+            "nominal_gdp_growth"
+          ],
+          "formula": "effective_debt_rate - nominal_gdp_growth",
+          "max_anchor_lag_periods": 0,
+          "max_period_gap_days": null,
+          "metric_id": "r_minus_g",
+          "required": [],
+          "unit": "ratio",
+          "version": "1.0.0"
+        },
+        "dependencies": [
+          {
+            "definition_id": "effective_debt_rate.fy_average_debt.v3",
+            "metric_id": "effective_debt_rate",
+            "status": "ok",
+            "value": 0.006999984867069257
+          },
+          {
+            "definition_id": "nominal_gdp_growth.fy_yoy.v3",
+            "metric_id": "nominal_gdp_growth",
+            "status": "ok",
+            "value": 0.04699991597985487
+          }
+        ],
+        "detail": null,
+        "inputs": [],
+        "observation_date": "2103-03-31",
+        "quality_flags": [],
+        "status": "ok",
+        "unavailable_reason": null,
+        "value": -0.03999993111278561
+      },
+      {
+        "as_of": "2103-08-31",
+        "definition": {
+          "allow_period_mismatch": false,
+          "definition_id": "debt_to_gdp.gross_general_government.v3",
+          "depends_on_metrics": [],
+          "formula": "debt / gdp",
+          "max_anchor_lag_periods": 1,
+          "max_period_gap_days": null,
+          "metric_id": "debt_to_gdp",
+          "required": [
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "consolidated",
+                "coverage": "general_government_gross_debt",
+                "debt_basis": "gross",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "market_value"
+              },
+              "period_offset": 0,
+              "role": "debt",
+              "series_id": "jp.gov.debt_outstanding",
+              "target_unit": "jpy_trillion"
+            },
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "period_offset": 0,
+              "role": "gdp",
+              "series_id": "jp.macro.nominal_gdp",
+              "target_unit": "jpy_trillion"
+            }
+          ],
+          "unit": "ratio",
+          "version": "3.1.0"
+        },
+        "dependencies": [],
+        "detail": null,
+        "inputs": [
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "consolidated",
+                "coverage": "general_government_gross_debt",
+                "debt_basis": "gross",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "market_value"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "consolidated",
+                "coverage": "general_government_gross_debt",
+                "debt_basis": "gross",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "market_value"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "debt",
+            "series_id": "jp.gov.debt_outstanding",
+            "statistical_perimeter": {
+              "accounting_basis": "not_applicable",
+              "consolidation_basis": "consolidated",
+              "coverage": "general_government_gross_debt",
+              "debt_basis": "gross",
+              "institutional_sector": "general_government",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "market_value"
+            },
+            "unit": "jpy_trillion",
+            "value": 1542.2101
+          },
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "gdp",
+            "series_id": "jp.macro.nominal_gdp",
+            "statistical_perimeter": {
+              "accounting_basis": "not_applicable",
+              "consolidation_basis": "not_applicable",
+              "coverage": "sna_nominal_gdp_expenditure",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "not_applicable",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "not_applicable"
+            },
+            "unit": "jpy_trillion",
+            "value": 593.1577
+          }
+        ],
+        "observation_date": "2103-03-31",
+        "quality_flags": [],
+        "status": "ok",
+        "unavailable_reason": null,
+        "value": 2.6000001348713844
+      },
+      {
+        "as_of": "2103-08-31",
+        "definition": {
+          "allow_period_mismatch": false,
+          "definition_id": "primary_balance_to_gdp.central_local.v3",
+          "depends_on_metrics": [],
+          "formula": "primary_balance / gdp",
+          "max_anchor_lag_periods": 1,
+          "max_period_gap_days": null,
+          "metric_id": "primary_balance_to_gdp",
+          "required": [
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "central_and_local_primary_balance",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "central_and_local",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "period_offset": 0,
+              "role": "primary_balance",
+              "series_id": "jp.gov.primary_balance",
+              "target_unit": "jpy_trillion"
+            },
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "period_offset": 0,
+              "role": "gdp",
+              "series_id": "jp.macro.nominal_gdp",
+              "target_unit": "jpy_trillion"
+            }
+          ],
+          "unit": "ratio",
+          "version": "3.1.0"
+        },
+        "dependencies": [],
+        "detail": null,
+        "inputs": [
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "central_and_local_primary_balance",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "central_and_local",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "central_and_local_primary_balance",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "central_and_local",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "primary_balance",
+            "series_id": "jp.gov.primary_balance",
+            "statistical_perimeter": {
+              "accounting_basis": "accrual",
+              "consolidation_basis": "consolidated",
+              "coverage": "central_and_local_primary_balance",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "central_and_local",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "not_applicable"
+            },
+            "unit": "jpy_trillion",
+            "value": -29.6579
+          },
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "gdp",
+            "series_id": "jp.macro.nominal_gdp",
+            "statistical_perimeter": {
+              "accounting_basis": "not_applicable",
+              "consolidation_basis": "not_applicable",
+              "coverage": "sna_nominal_gdp_expenditure",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "not_applicable",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "not_applicable"
+            },
+            "unit": "jpy_trillion",
+            "value": 593.1577
+          }
+        ],
+        "observation_date": "2103-03-31",
+        "quality_flags": [],
+        "status": "ok",
+        "unavailable_reason": null,
+        "value": -0.05000002528838453
+      },
+      {
+        "as_of": "2103-08-31",
+        "definition": {
+          "allow_period_mismatch": false,
+          "definition_id": "interest_to_revenue.general_government.v2",
+          "depends_on_metrics": [],
+          "formula": "interest_expense / revenue",
+          "max_anchor_lag_periods": 1,
+          "max_period_gap_days": null,
+          "metric_id": "interest_to_revenue",
+          "required": [
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "sna_interest_paid",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "period_offset": 0,
+              "role": "interest_expense",
+              "series_id": "jp.gov.interest_expense",
+              "target_unit": "jpy_trillion"
+            },
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "sna_total_revenue",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "period_offset": 0,
+              "role": "revenue",
+              "series_id": "jp.gov.revenue",
+              "target_unit": "jpy_trillion"
+            }
+          ],
+          "unit": "ratio",
+          "version": "2.1.0"
+        },
+        "dependencies": [],
+        "detail": null,
+        "inputs": [
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "sna_interest_paid",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "sna_interest_paid",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "interest_expense",
+            "series_id": "jp.gov.interest_expense",
+            "statistical_perimeter": {
+              "accounting_basis": "accrual",
+              "consolidation_basis": "consolidated",
+              "coverage": "sna_interest_paid",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "general_government",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "not_applicable"
+            },
+            "unit": "jpy_trillion",
+            "value": 10.454
+          },
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "sna_total_revenue",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "sna_total_revenue",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "revenue",
+            "series_id": "jp.gov.revenue",
+            "statistical_perimeter": {
+              "accounting_basis": "accrual",
+              "consolidation_basis": "consolidated",
+              "coverage": "sna_total_revenue",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "general_government",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "not_applicable"
+            },
+            "unit": "jpy_trillion",
+            "value": 149.3432
+          }
+        ],
+        "observation_date": "2103-03-31",
+        "quality_flags": [],
+        "status": "ok",
+        "unavailable_reason": null,
+        "value": 0.06999983929633222
+      },
+      {
+        "as_of": "2103-08-31",
+        "definition": {
+          "allow_period_mismatch": false,
+          "definition_id": "boj_jgb_share.total_outstanding.v3",
+          "depends_on_metrics": [],
+          "formula": "boj_holdings / jgb_total",
+          "max_anchor_lag_periods": 0,
+          "max_period_gap_days": null,
+          "metric_id": "boj_jgb_share",
+          "required": [
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "unconsolidated",
+                "coverage": "jgb_and_fisc_loan_bonds",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "monetary_authority",
+                "period_basis": "quarterly",
+                "valuation_basis": "market_value"
+              },
+              "period_offset": 0,
+              "role": "boj_holdings",
+              "series_id": "jp.boj.jgb_holdings",
+              "target_unit": "jpy_trillion"
+            },
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "unconsolidated",
+                "coverage": "jgb_and_fisc_loan_bonds",
+                "debt_basis": "gross",
+                "institutional_sector": "central_government",
+                "period_basis": "quarterly",
+                "valuation_basis": "market_value"
+              },
+              "period_offset": 0,
+              "role": "jgb_total",
+              "series_id": "jp.jgb.total_outstanding",
+              "target_unit": "jpy_trillion"
+            }
+          ],
+          "unit": "ratio",
+          "version": "3.0.0"
+        },
+        "dependencies": [],
+        "detail": null,
+        "inputs": [
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "unconsolidated",
+                "coverage": "jgb_and_fisc_loan_bonds",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "monetary_authority",
+                "period_basis": "quarterly",
+                "valuation_basis": "market_value"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "unconsolidated",
+                "coverage": "jgb_and_fisc_loan_bonds",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "monetary_authority",
+                "period_basis": "quarterly",
+                "valuation_basis": "market_value"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "boj_holdings",
+            "series_id": "jp.boj.jgb_holdings",
+            "statistical_perimeter": {
+              "accounting_basis": "not_applicable",
+              "consolidation_basis": "unconsolidated",
+              "coverage": "jgb_and_fisc_loan_bonds",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "monetary_authority",
+              "period_basis": "quarterly",
+              "valuation_basis": "market_value"
+            },
+            "unit": "jpy_trillion",
+            "value": 735.6342
+          },
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "unconsolidated",
+                "coverage": "jgb_and_fisc_loan_bonds",
+                "debt_basis": "gross",
+                "institutional_sector": "central_government",
+                "period_basis": "quarterly",
+                "valuation_basis": "market_value"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "unconsolidated",
+                "coverage": "jgb_and_fisc_loan_bonds",
+                "debt_basis": "gross",
+                "institutional_sector": "central_government",
+                "period_basis": "quarterly",
+                "valuation_basis": "market_value"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "jgb_total",
+            "series_id": "jp.jgb.total_outstanding",
+            "statistical_perimeter": {
+              "accounting_basis": "not_applicable",
+              "consolidation_basis": "unconsolidated",
+              "coverage": "jgb_and_fisc_loan_bonds",
+              "debt_basis": "gross",
+              "institutional_sector": "central_government",
+              "period_basis": "quarterly",
+              "valuation_basis": "market_value"
+            },
+            "unit": "jpy_trillion",
+            "value": 1387.9891
+          }
+        ],
+        "observation_date": "2103-03-31",
+        "quality_flags": [],
+        "status": "ok",
+        "unavailable_reason": null,
+        "value": 0.5299999834292647
+      },
+      {
+        "as_of": "2103-08-31",
+        "definition": {
+          "allow_period_mismatch": true,
+          "definition_id": "real_policy_rate.expected_inflation_1y.v3",
+          "depends_on_metrics": [],
+          "formula": "policy_rate - expected_inflation",
+          "max_anchor_lag_periods": 0,
+          "max_period_gap_days": 100,
+          "metric_id": "real_policy_rate",
+          "required": [
+            {
+              "accepted_units": [
+                "ratio",
+                "percent"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "uncollateralized_overnight_call_rate",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "monthly",
+                "valuation_basis": "not_applicable"
+              },
+              "period_offset": 0,
+              "role": "policy_rate",
+              "series_id": "jp.policy.nominal_rate",
+              "target_unit": "ratio"
+            },
+            {
+              "accepted_units": [
+                "ratio",
+                "percent"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "tankan_firms_general_prices_1y_ahead",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "quarterly",
+                "valuation_basis": "not_applicable"
+              },
+              "period_offset": 0,
+              "role": "expected_inflation",
+              "series_id": "jp.expectations.inflation_1y",
+              "target_unit": "ratio"
+            }
+          ],
+          "unit": "ratio",
+          "version": "3.0.0"
+        },
+        "dependencies": [],
+        "detail": null,
+        "inputs": [
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-07-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "uncollateralized_overnight_call_rate",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "monthly",
+                "valuation_basis": "not_applicable"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "uncollateralized_overnight_call_rate",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "monthly",
+                "valuation_basis": "not_applicable"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "policy_rate",
+            "series_id": "jp.policy.nominal_rate",
+            "statistical_perimeter": {
+              "accounting_basis": "not_applicable",
+              "consolidation_basis": "not_applicable",
+              "coverage": "uncollateralized_overnight_call_rate",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "not_applicable",
+              "period_basis": "monthly",
+              "valuation_basis": "not_applicable"
+            },
+            "unit": "ratio",
+            "value": -0.02
+          },
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-07-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "tankan_firms_general_prices_1y_ahead",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "quarterly",
+                "valuation_basis": "not_applicable"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "tankan_firms_general_prices_1y_ahead",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "quarterly",
+                "valuation_basis": "not_applicable"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "expected_inflation",
+            "series_id": "jp.expectations.inflation_1y",
+            "statistical_perimeter": {
+              "accounting_basis": "not_applicable",
+              "consolidation_basis": "not_applicable",
+              "coverage": "tankan_firms_general_prices_1y_ahead",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "not_applicable",
+              "period_basis": "quarterly",
+              "valuation_basis": "not_applicable"
+            },
+            "unit": "ratio",
+            "value": 0.01
+          }
+        ],
+        "observation_date": "2103-07-31",
+        "quality_flags": [],
+        "status": "ok",
+        "unavailable_reason": null,
+        "value": -0.03
+      },
+      {
+        "as_of": "2103-08-31",
+        "definition": {
+          "allow_period_mismatch": false,
+          "definition_id": "interest_to_gdp.general_government.v1",
+          "depends_on_metrics": [],
+          "formula": "interest_expense[t] / gdp[t]",
+          "max_anchor_lag_periods": 1,
+          "max_period_gap_days": null,
+          "metric_id": "interest_to_gdp",
+          "required": [
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "sna_interest_paid",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "period_offset": 0,
+              "role": "interest_expense",
+              "series_id": "jp.gov.interest_expense",
+              "target_unit": "jpy_trillion"
+            },
+            {
+              "accepted_units": [
+                "jpy_trillion",
+                "jpy_100m"
+              ],
+              "approximation_policies": [],
+              "optional": false,
+              "perimeter": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "period_offset": 0,
+              "role": "gdp",
+              "series_id": "jp.macro.nominal_gdp",
+              "target_unit": "jpy_trillion"
+            }
+          ],
+          "unit": "ratio",
+          "version": "1.1.0"
+        },
+        "dependencies": [],
+        "detail": null,
+        "inputs": [
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "sna_interest_paid",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "accrual",
+                "consolidation_basis": "consolidated",
+                "coverage": "sna_interest_paid",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "general_government",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "interest_expense",
+            "series_id": "jp.gov.interest_expense",
+            "statistical_perimeter": {
+              "accounting_basis": "accrual",
+              "consolidation_basis": "consolidated",
+              "coverage": "sna_interest_paid",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "general_government",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "not_applicable"
+            },
+            "unit": "jpy_trillion",
+            "value": 10.454
+          },
+          {
+            "available_as_of": "2103-08-31",
+            "newer_observation_date": null,
+            "observation_date": "2103-03-31",
+            "perimeter_compatibility": {
+              "approximation_policy_id": null,
+              "expected": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "mismatch_fields": [],
+              "observed": {
+                "accounting_basis": "not_applicable",
+                "consolidation_basis": "not_applicable",
+                "coverage": "sna_nominal_gdp_expenditure",
+                "debt_basis": "not_applicable",
+                "institutional_sector": "not_applicable",
+                "period_basis": "fiscal_year",
+                "valuation_basis": "not_applicable"
+              },
+              "status": "exact"
+            },
+            "quality_flags": [],
+            "quality_status": "ok",
+            "role": "gdp",
+            "series_id": "jp.macro.nominal_gdp",
+            "statistical_perimeter": {
+              "accounting_basis": "not_applicable",
+              "consolidation_basis": "not_applicable",
+              "coverage": "sna_nominal_gdp_expenditure",
+              "debt_basis": "not_applicable",
+              "institutional_sector": "not_applicable",
+              "period_basis": "fiscal_year",
+              "valuation_basis": "not_applicable"
+            },
+            "unit": "jpy_trillion",
+            "value": 593.1577
+          }
+        ],
+        "observation_date": "2103-03-31",
+        "quality_flags": [],
+        "status": "ok",
+        "unavailable_reason": null,
+        "value": 0.01762431811978501
+      }
+    ],
+    "observations": [
+      {
+        "age_days": 1248,
+        "available_as_of": "2100-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "stale",
+        "note": null,
+        "observation_date": "2100-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.debt_outstanding",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "consolidated",
+          "coverage": "general_government_gross_debt",
+          "debt_basis": "gross",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1100.0,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 883,
+        "available_as_of": "2101-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "delayed",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.debt_outstanding",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "consolidated",
+          "coverage": "general_government_gross_debt",
+          "debt_basis": "gross",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1130.8,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 518,
+        "available_as_of": "2102-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "delayed",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.debt_outstanding",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "consolidated",
+          "coverage": "general_government_gross_debt",
+          "debt_basis": "gross",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1444.6535,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 153,
+        "available_as_of": "2103-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "healthy",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.debt_outstanding",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "consolidated",
+          "coverage": "general_government_gross_debt",
+          "debt_basis": "gross",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1542.2101,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 883,
+        "available_as_of": "2101-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "delayed",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.interest_expense",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "sna_interest_paid",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 8.9232,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 518,
+        "available_as_of": "2102-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "delayed",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.interest_expense",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "sna_interest_paid",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 30.9054,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 153,
+        "available_as_of": "2103-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "healthy",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.interest_expense",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "sna_interest_paid",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 10.454,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 883,
+        "available_as_of": "2101-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "delayed",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.revenue",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "sna_total_revenue",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 148.72,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 518,
+        "available_as_of": "2102-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "delayed",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.revenue",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "sna_total_revenue",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 154.5272,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 153,
+        "available_as_of": "2103-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "healthy",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.revenue",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "sna_total_revenue",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "general_government",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 149.3432,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 883,
+        "available_as_of": "2101-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "stale",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.primary_balance",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "central_and_local_primary_balance",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "central_and_local",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": -2.827,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 518,
+        "available_as_of": "2102-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "delayed",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.primary_balance",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "central_and_local_primary_balance",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "central_and_local",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 11.3306,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 153,
+        "available_as_of": "2103-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "healthy",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.gov.primary_balance",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "accrual",
+          "consolidation_basis": "consolidated",
+          "coverage": "central_and_local_primary_balance",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "central_and_local",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": -29.6579,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 1248,
+        "available_as_of": "2100-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "stale",
+        "note": null,
+        "observation_date": "2100-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.macro.nominal_gdp",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "sna_nominal_gdp_expenditure",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 550.0,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 883,
+        "available_as_of": "2101-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "delayed",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.macro.nominal_gdp",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "sna_nominal_gdp_expenditure",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 565.4,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 518,
+        "available_as_of": "2102-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "delayed",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.macro.nominal_gdp",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "sna_nominal_gdp_expenditure",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 566.5308,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 153,
+        "available_as_of": "2103-08-31",
+        "frequency": "fiscal_year",
+        "freshness": "healthy",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.macro.nominal_gdp",
+        "source": "economic-data-provider:cabinet_office",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "sna_nominal_gdp_expenditure",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "fiscal_year",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "jpy_trillion",
+        "value": 593.1577,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 883,
+        "available_as_of": "2101-08-31",
+        "frequency": "quarterly",
+        "freshness": "stale",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.jgb.total_outstanding",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "unconsolidated",
+          "coverage": "jgb_and_fisc_loan_bonds",
+          "debt_basis": "gross",
+          "institutional_sector": "central_government",
+          "period_basis": "quarterly",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1017.72,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 518,
+        "available_as_of": "2102-08-31",
+        "frequency": "quarterly",
+        "freshness": "stale",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.jgb.total_outstanding",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "unconsolidated",
+          "coverage": "jgb_and_fisc_loan_bonds",
+          "debt_basis": "gross",
+          "institutional_sector": "central_government",
+          "period_basis": "quarterly",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1300.1882,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 153,
+        "available_as_of": "2103-08-31",
+        "frequency": "quarterly",
+        "freshness": "delayed",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.jgb.total_outstanding",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "unconsolidated",
+          "coverage": "jgb_and_fisc_loan_bonds",
+          "debt_basis": "gross",
+          "institutional_sector": "central_government",
+          "period_basis": "quarterly",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 1387.9891,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 883,
+        "available_as_of": "2101-08-31",
+        "frequency": "quarterly",
+        "freshness": "stale",
+        "note": null,
+        "observation_date": "2101-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.boj.jgb_holdings",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "unconsolidated",
+          "coverage": "jgb_and_fisc_loan_bonds",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "monetary_authority",
+          "period_basis": "quarterly",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 356.202,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 518,
+        "available_as_of": "2102-08-31",
+        "frequency": "quarterly",
+        "freshness": "stale",
+        "note": null,
+        "observation_date": "2102-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.boj.jgb_holdings",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "unconsolidated",
+          "coverage": "jgb_and_fisc_loan_bonds",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "monetary_authority",
+          "period_basis": "quarterly",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 416.0602,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 153,
+        "available_as_of": "2103-08-31",
+        "frequency": "quarterly",
+        "freshness": "delayed",
+        "note": null,
+        "observation_date": "2103-03-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.boj.jgb_holdings",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "unconsolidated",
+          "coverage": "jgb_and_fisc_loan_bonds",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "monetary_authority",
+          "period_basis": "quarterly",
+          "valuation_basis": "market_value"
+        },
+        "unit": "jpy_trillion",
+        "value": 735.6342,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 761,
+        "available_as_of": "2101-08-31",
+        "frequency": "monthly",
+        "freshness": "stale",
+        "note": null,
+        "observation_date": "2101-07-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.policy.nominal_rate",
+        "source": "economic-data-provider:secondary_redistributor",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "uncollateralized_overnight_call_rate",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "monthly",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "ratio",
+        "value": 0.022,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 396,
+        "available_as_of": "2102-08-31",
+        "frequency": "monthly",
+        "freshness": "stale",
+        "note": null,
+        "observation_date": "2102-07-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.policy.nominal_rate",
+        "source": "economic-data-provider:secondary_redistributor",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "uncollateralized_overnight_call_rate",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "monthly",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "ratio",
+        "value": 0.03,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 31,
+        "available_as_of": "2103-08-31",
+        "frequency": "monthly",
+        "freshness": "healthy",
+        "note": null,
+        "observation_date": "2103-07-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.policy.nominal_rate",
+        "source": "economic-data-provider:secondary_redistributor",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "uncollateralized_overnight_call_rate",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "monthly",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "ratio",
+        "value": -0.02,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 761,
+        "available_as_of": "2101-08-31",
+        "frequency": "quarterly",
+        "freshness": "stale",
+        "note": null,
+        "observation_date": "2101-07-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.expectations.inflation_1y",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "tankan_firms_general_prices_1y_ahead",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "quarterly",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "ratio",
+        "value": 0.02,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 396,
+        "available_as_of": "2102-08-31",
+        "frequency": "quarterly",
+        "freshness": "stale",
+        "note": null,
+        "observation_date": "2102-07-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.expectations.inflation_1y",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "tankan_firms_general_prices_1y_ahead",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "quarterly",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "ratio",
+        "value": 0.02,
+        "vintage_seq": 0
+      },
+      {
+        "age_days": 31,
+        "available_as_of": "2103-08-31",
+        "frequency": "quarterly",
+        "freshness": "healthy",
+        "note": null,
+        "observation_date": "2103-07-31",
+        "provider_quality_flags": [],
+        "quality_flags": [],
+        "quality_status": "ok",
+        "series_id": "jp.expectations.inflation_1y",
+        "source": "economic-data-provider:bank_of_japan",
+        "source_series_id": "SYNTHETIC",
+        "statistical_perimeter": {
+          "accounting_basis": "not_applicable",
+          "consolidation_basis": "not_applicable",
+          "coverage": "tankan_firms_general_prices_1y_ahead",
+          "debt_basis": "not_applicable",
+          "institutional_sector": "not_applicable",
+          "period_basis": "quarterly",
+          "valuation_basis": "not_applicable"
+        },
+        "unit": "ratio",
+        "value": 0.01,
+        "vintage_seq": 0
+      }
+    ],
+    "quality": {
+      "confidence": 1.0,
+      "dimension_coverage": 1.0,
+      "estimated_series": [],
+      "metric_coverage": 1.0,
+      "missing_series": [
+        {
+          "earliest_available_as_of": null,
+          "reason": "missing_observation",
+          "series_id": "jp.gov.effective_debt_rate_direct"
+        }
+      ],
+      "observation_coverage": 0.9,
+      "stale_series": [
+        "jp.boj.jgb_holdings",
+        "jp.expectations.inflation_1y",
+        "jp.gov.debt_outstanding",
+        "jp.gov.primary_balance",
+        "jp.jgb.total_outstanding",
+        "jp.macro.nominal_gdp",
+        "jp.policy.nominal_rate"
+      ],
+      "status": "ok",
+      "unavailable_dimensions": [],
+      "unavailable_metrics": [],
+      "warnings": [
+        {
+          "code": "missing_required_series",
+          "message": "jp.gov.effective_debt_rate_direct が as_of 時点で利用できません",
+          "severity": "warning",
+          "subject": "jp.gov.effective_debt_rate_direct"
+        },
+        {
+          "code": "stale_observation",
+          "message": "jp.boj.jgb_holdings は鮮度が STALE です",
+          "severity": "info",
+          "subject": "jp.boj.jgb_holdings"
+        },
+        {
+          "code": "stale_observation",
+          "message": "jp.expectations.inflation_1y は鮮度が STALE です",
+          "severity": "info",
+          "subject": "jp.expectations.inflation_1y"
+        },
+        {
+          "code": "stale_observation",
+          "message": "jp.gov.debt_outstanding は鮮度が STALE です",
+          "severity": "info",
+          "subject": "jp.gov.debt_outstanding"
+        },
+        {
+          "code": "stale_observation",
+          "message": "jp.gov.primary_balance は鮮度が STALE です",
+          "severity": "info",
+          "subject": "jp.gov.primary_balance"
+        },
+        {
+          "code": "stale_observation",
+          "message": "jp.jgb.total_outstanding は鮮度が STALE です",
+          "severity": "info",
+          "subject": "jp.jgb.total_outstanding"
+        },
+        {
+          "code": "stale_observation",
+          "message": "jp.macro.nominal_gdp は鮮度が STALE です",
+          "severity": "info",
+          "subject": "jp.macro.nominal_gdp"
+        },
+        {
+          "code": "stale_observation",
+          "message": "jp.policy.nominal_rate は鮮度が STALE です",
+          "severity": "info",
+          "subject": "jp.policy.nominal_rate"
+        }
+      ]
+    },
+    "regime": {
+      "confidence": 1.0,
+      "dimensions_unavailable": [],
+      "dimensions_used": [
+        "debt_dynamics",
+        "fiscal_space",
+        "interest_burden",
+        "jgb_absorption",
+        "monetary_fiscal_dominance"
+      ],
+      "evaluated_archetypes": [
+        "FINANCIAL_REPRESSION",
+        "FISCAL_CONSOLIDATION",
+        "FISCAL_STRESS",
+        "GROWTH_NORMALIZATION"
+      ],
+      "interpretation_note_ja": "share は4アーキタイプへの相対的な近さ（affinityの正規化）であり、統計的確率ではない。一部のアーキタイプが status=unavailable のとき、share は評価対象（evaluated）アーキタイプ間だけで再正規化された**条件付きの**配分である——evaluated_archetypes が異なる2時点間で share を単純比較しないこと（docs/adr/0019）。ここで使われている閾値・重みはPhase 0の暫定値であり、Phase 1の歴史リプレイによる較正を経ていない。method=weighted_affinity_v2 では affinity は再正規化されず、**実際に観測できたdimensionだけから積み上げた下界**である（欠損dimensionの寄与は 0）。affinity_bounds.upper との差が「観測できていない分の幅」であり、この幅の中で順位が入れ替わりうるときはprimary を決めずに primary_indeterminate_reason を返す（docs/adr/0020）。したがって affinity が低いことは「近くない」と「まだ観測できていない」の両方を含みうる——必ず affinity_bounds と coverage を併せて読むこと。",
+      "is_ambiguous": false,
+      "is_probabilistic": false,
+      "margin": 0.4734999817037482,
+      "method": "weighted_affinity_v2",
+      "primary": "FINANCIAL_REPRESSION",
+      "primary_indeterminate_reason": null,
+      "runner_up": "GROWTH_NORMALIZATION",
+      "scores": [
+        {
+          "affinity": 0.9198333108439638,
+          "affinity_bounds": {
+            "lower": 0.9198333108439638,
+            "missing_weight": 0.0,
+            "upper": 0.9198333108439638
+          },
+          "archetype": "FINANCIAL_REPRESSION",
+          "contributions": [
+            {
+              "aligned_score": 0.549999966282154,
+              "contribution": 0.0549999966282154,
+              "dimension_id": "debt_dynamics",
+              "dimension_score": 0.4500000337178461,
+              "normalized_weight": 0.1,
+              "polarity": "low",
+              "weight": 0.1
+            },
+            {
+              "aligned_score": 0.9333333782904615,
+              "contribution": 0.09333333782904615,
+              "dimension_id": "fiscal_space",
+              "dimension_score": 0.9333333782904615,
+              "normalized_weight": 0.1,
+              "polarity": "high",
+              "weight": 0.1
+            },
+            {
+              "aligned_score": 1.0,
+              "contribution": 0.2,
+              "dimension_id": "interest_burden",
+              "dimension_score": 0.0,
+              "normalized_weight": 0.2,
+              "polarity": "low",
+              "weight": 0.2
+            },
+            {
+              "aligned_score": 0.8999999171463233,
+              "contribution": 0.1349999875719485,
+              "dimension_id": "jgb_absorption",
+              "dimension_score": 0.8999999171463233,
+              "normalized_weight": 0.15,
+              "polarity": "high",
+              "weight": 0.15
+            },
+            {
+              "aligned_score": 0.969999975143897,
+              "contribution": 0.43649998881475366,
+              "dimension_id": "monetary_fiscal_dominance",
+              "dimension_score": 0.969999975143897,
+              "normalized_weight": 0.45,
+              "polarity": "high",
+              "weight": 0.45
+            }
+          ],
+          "coverage": 1.0,
+          "dominated_by": [],
+          "missing_dimensions": [],
+          "rank": 1,
+          "share": 0.48184039712586946,
+          "status": "ok",
+          "unavailable_reason": null
+        },
+        {
+          "affinity": 0.4463333291402156,
+          "affinity_bounds": {
+            "lower": 0.4463333291402156,
+            "missing_weight": 0.0,
+            "upper": 0.4463333291402156
+          },
+          "archetype": "GROWTH_NORMALIZATION",
+          "contributions": [
+            {
+              "aligned_score": 0.549999966282154,
+              "contribution": 0.16499998988464618,
+              "dimension_id": "debt_dynamics",
+              "dimension_score": 0.4500000337178461,
+              "normalized_weight": 0.3,
+              "polarity": "low",
+              "weight": 0.3
+            },
+            {
+              "aligned_score": 0.06666662170953852,
+              "contribution": 0.013333324341907704,
+              "dimension_id": "fiscal_space",
+              "dimension_score": 0.9333333782904615,
+              "normalized_weight": 0.2,
+              "polarity": "low",
+              "weight": 0.2
+            },
+            {
+              "aligned_score": 1.0,
+              "contribution": 0.25,
+              "dimension_id": "interest_burden",
+              "dimension_score": 0.0,
+              "normalized_weight": 0.25,
+              "polarity": "low",
+              "weight": 0.25
+            },
+            {
+              "aligned_score": 0.10000008285367668,
+              "contribution": 0.0150000124280515,
+              "dimension_id": "jgb_absorption",
+              "dimension_score": 0.8999999171463233,
+              "normalized_weight": 0.15,
+              "polarity": "low",
+              "weight": 0.15
+            },
+            {
+              "aligned_score": 0.03000002485610298,
+              "contribution": 0.0030000024856102984,
+              "dimension_id": "monetary_fiscal_dominance",
+              "dimension_score": 0.969999975143897,
+              "normalized_weight": 0.1,
+              "polarity": "low",
+              "weight": 0.1
+            }
+          ],
+          "coverage": 1.0,
+          "dominated_by": [
+            "FINANCIAL_REPRESSION"
+          ],
+          "missing_dimensions": [],
+          "rank": 2,
+          "share": 0.23380478400603924,
+          "status": "ok",
+          "unavailable_reason": null
+        },
+        {
+          "affinity": 0.41316667873088364,
+          "affinity_bounds": {
+            "lower": 0.41316667873088364,
+            "missing_weight": 0.0,
+            "upper": 0.41316667873088364
+          },
+          "archetype": "FISCAL_STRESS",
+          "contributions": [
+            {
+              "aligned_score": 0.4500000337178461,
+              "contribution": 0.1350000101153538,
+              "dimension_id": "debt_dynamics",
+              "dimension_score": 0.4500000337178461,
+              "normalized_weight": 0.3,
+              "polarity": "high",
+              "weight": 0.3
+            },
+            {
+              "aligned_score": 0.9333333782904615,
+              "contribution": 0.1866666756580923,
+              "dimension_id": "fiscal_space",
+              "dimension_score": 0.9333333782904615,
+              "normalized_weight": 0.2,
+              "polarity": "high",
+              "weight": 0.2
+            },
+            {
+              "aligned_score": 0.0,
+              "contribution": 0.0,
+              "dimension_id": "interest_burden",
+              "dimension_score": 0.0,
+              "normalized_weight": 0.35,
+              "polarity": "high",
+              "weight": 0.35
+            },
+            {
+              "aligned_score": 0.8999999171463233,
+              "contribution": 0.08999999171463234,
+              "dimension_id": "jgb_absorption",
+              "dimension_score": 0.8999999171463233,
+              "normalized_weight": 0.1,
+              "polarity": "high",
+              "weight": 0.1
+            },
+            {
+              "aligned_score": 0.03000002485610298,
+              "contribution": 0.0015000012428051492,
+              "dimension_id": "monetary_fiscal_dominance",
+              "dimension_score": 0.969999975143897,
+              "normalized_weight": 0.05,
+              "polarity": "low",
+              "weight": 0.05
+            }
+          ],
+          "coverage": 1.0,
+          "dominated_by": [
+            "FINANCIAL_REPRESSION",
+            "GROWTH_NORMALIZATION"
+          ],
+          "missing_dimensions": [],
+          "rank": 3,
+          "share": 0.2164309491860059,
+          "status": "ok",
+          "unavailable_reason": null
+        },
+        {
+          "affinity": 0.12966666619836262,
+          "affinity_bounds": {
+            "lower": 0.12966666619836262,
+            "missing_weight": 0.0,
+            "upper": 0.12966666619836262
+          },
+          "archetype": "FISCAL_CONSOLIDATION",
+          "contributions": [
+            {
+              "aligned_score": 0.4500000337178461,
+              "contribution": 0.09000000674356923,
+              "dimension_id": "debt_dynamics",
+              "dimension_score": 0.4500000337178461,
+              "normalized_weight": 0.2,
+              "polarity": "high",
+              "weight": 0.2
+            },
+            {
+              "aligned_score": 0.06666662170953852,
+              "contribution": 0.026666648683815408,
+              "dimension_id": "fiscal_space",
+              "dimension_score": 0.9333333782904615,
+              "normalized_weight": 0.4,
+              "polarity": "low",
+              "weight": 0.4
+            },
+            {
+              "aligned_score": 0.0,
+              "contribution": 0.0,
+              "dimension_id": "interest_burden",
+              "dimension_score": 0.0,
+              "normalized_weight": 0.2,
+              "polarity": "high",
+              "weight": 0.2
+            },
+            {
+              "aligned_score": 0.10000008285367668,
+              "contribution": 0.010000008285367668,
+              "dimension_id": "jgb_absorption",
+              "dimension_score": 0.8999999171463233,
+              "normalized_weight": 0.1,
+              "polarity": "low",
+              "weight": 0.1
+            },
+            {
+              "aligned_score": 0.03000002485610298,
+              "contribution": 0.0030000024856102984,
+              "dimension_id": "monetary_fiscal_dominance",
+              "dimension_score": 0.969999975143897,
+              "normalized_weight": 0.1,
+              "polarity": "low",
+              "weight": 0.1
+            }
+          ],
+          "coverage": 1.0,
+          "dominated_by": [
+            "FINANCIAL_REPRESSION",
+            "FISCAL_STRESS",
+            "GROWTH_NORMALIZATION"
+          ],
+          "missing_dimensions": [],
+          "rank": 4,
+          "share": 0.06792386968208546,
+          "status": "ok",
+          "unavailable_reason": null
+        }
+      ],
+      "status": "ok",
+      "unavailable_archetypes": [],
+      "unavailable_reason": null,
+      "undominated_archetypes": [
+        "FINANCIAL_REPRESSION"
+      ]
+    },
+    "versions": {
+      "application_version": "0.1.0",
+      "contract_version": "1.8.0",
+      "methodology_version": "0.5.0",
+      "policy_version": "0.7.0-missingness-placeholder",
+      "provider_backend": "http",
+      "provider_id": "economic-data-provider:http",
+      "schema_version": "1.8.0"
+    },
+    "vintage_basis": "latest_vintage",
+    "vintage_provenance": {
+      "effective_basis": "latest_vintage",
+      "requested_basis": "latest_vintage",
+      "series": [
+        {
+          "as_released_supported": false,
+          "basis_applied": "latest_vintage",
+          "capability": "none",
+          "series_id": "jp.boj.jgb_holdings",
+          "vintage_history_start": null
+        },
+        {
+          "as_released_supported": false,
+          "basis_applied": "latest_vintage",
+          "capability": "none",
+          "series_id": "jp.expectations.inflation_1y",
+          "vintage_history_start": null
+        },
+        {
+          "as_released_supported": false,
+          "basis_applied": "latest_vintage",
+          "capability": "none",
+          "series_id": "jp.gov.debt_outstanding",
+          "vintage_history_start": null
+        },
+        {
+          "as_released_supported": false,
+          "basis_applied": null,
+          "capability": "none",
+          "series_id": "jp.gov.effective_debt_rate_direct",
+          "vintage_history_start": null
+        },
+        {
+          "as_released_supported": false,
+          "basis_applied": "latest_vintage",
+          "capability": "none",
+          "series_id": "jp.gov.interest_expense",
+          "vintage_history_start": null
+        },
+        {
+          "as_released_supported": false,
+          "basis_applied": "latest_vintage",
+          "capability": "none",
+          "series_id": "jp.gov.primary_balance",
+          "vintage_history_start": null
+        },
+        {
+          "as_released_supported": false,
+          "basis_applied": "latest_vintage",
+          "capability": "none",
+          "series_id": "jp.gov.revenue",
+          "vintage_history_start": null
+        },
+        {
+          "as_released_supported": false,
+          "basis_applied": "latest_vintage",
+          "capability": "none",
+          "series_id": "jp.jgb.total_outstanding",
+          "vintage_history_start": null
+        },
+        {
+          "as_released_supported": false,
+          "basis_applied": "latest_vintage",
+          "capability": "none",
+          "series_id": "jp.macro.nominal_gdp",
+          "vintage_history_start": null
+        },
+        {
+          "as_released_supported": false,
+          "basis_applied": "latest_vintage",
+          "capability": "none",
+          "series_id": "jp.policy.nominal_rate",
+          "vintage_history_start": null
+        }
+      ]
+    }
+  }
+}

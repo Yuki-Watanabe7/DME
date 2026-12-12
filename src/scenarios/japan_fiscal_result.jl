@@ -994,6 +994,71 @@ _jf_assumed(scenario::JapanFiscalScenario) = Dict{String, Any}[
 ]
 
 """
+    japan_fiscal_preflight(model, scenario)
+        -> NamedTuple{(:rejection_code, :concepts, :reason, :dispositions)}
+
+`japan_fiscal_run` がモデルを実行する前に下す判定（モデルは実行しない。Issue #316 で
+`japan_fiscal_run` から切り出した。scenario set の検証（`japan_fiscal_scenario_set_report`）も同じ
+判定を使う）。上から順に:
+
+1. `japan_fiscal_model_mapping(scenario.family, model).adoption === :not_adopted` なら `:not_adopted`
+2. モデルが受理する必須概念に explicit assumption が無ければ `:missing_required_assumption`
+   （未指定を 0 へ丸めない）
+3. 変換未実装の概念に explicit assumption があれば `:conversion_not_implemented`
+
+実行する場合は `rejection_code = nothing`・`concepts = Symbol[]`・`reason = ""`。`dispositions` は
+`japan_fiscal_assumption_disposition` の結果（`:not_adopted` のときは `nothing`）。
+"""
+function japan_fiscal_preflight(model::Symbol, scenario::JapanFiscalScenario)
+    mapping = japan_fiscal_model_mapping(scenario.family, model)
+    if mapping.adoption === :not_adopted
+        return (
+            rejection_code = :not_adopted,
+            concepts = Symbol[],
+            reason = mapping.reason,
+            dispositions = nothing,
+        )
+    end
+    dispositions = japan_fiscal_assumption_disposition(scenario, model)
+    missing_required = Symbol[
+        d.concept for d in dispositions if d.requirement === :required &&
+            d.assumption_state === :not_specified &&
+            d.model_input !== :not_accepted
+    ]
+    if !isempty(missing_required)
+        return (
+            rejection_code = :missing_required_assumption,
+            concepts = missing_required,
+            reason = "family=$(scenario.family) の必須概念 $(missing_required) はモデル $(model) が受理するが、" *
+                     "explicit assumption がありません。未指定を 0（変化なし）へ丸めて実行しません" *
+                     "（#274 zero_vs_missing）。『変化なし』を主張する場合は magnitude=0.0 の assumption を" *
+                     "明示してください。",
+            dispositions = dispositions,
+        )
+    end
+    unimplemented = Symbol[
+        d.concept for d in dispositions if d.assumption_state === :explicit &&
+            d.model_input === :conversion_not_implemented
+    ]
+    if !isempty(unimplemented)
+        return (
+            rejection_code = :conversion_not_implemented,
+            concepts = unimplemented,
+            reason = "$(unimplemented) は #274 の mapping 上はモデル $(model) が受理する" *
+                     "（:requires_structural_conversion）が、adapter が変換（閉じ変数の選択、#274 §5.3）を" *
+                     "実装していません。explicit assumption を黙って無視せず実行しません。",
+            dispositions = dispositions,
+        )
+    end
+    return (
+        rejection_code = nothing,
+        concepts = Symbol[],
+        reason = "",
+        dispositions = dispositions,
+    )
+end
+
+"""
     japan_fiscal_run(model, scenario; horizon=nothing, generated_at=now(UTC))
         -> Union{JapanFiscalScenarioResult,JapanFiscalScenarioRejection}
 
@@ -1007,7 +1072,8 @@ Japan Fiscal Scenario Lab の scenario runner（Issue #276 の公開 entrypoint�
    `rejection_code=:not_adopted`。
 3. `japan_fiscal_assumption_disposition` で、モデルが受理する必須概念に explicit assumption が
    無ければ `:missing_required_assumption`（未指定を 0 へ丸めない）、変換未実装の概念に
-   explicit assumption があれば `:conversion_not_implemented`。
+   explicit assumption があれば `:conversion_not_implemented`。2・3 の判定は
+   `japan_fiscal_preflight` が行う。
 4. `japan_fiscal_validate_claims`（H-07）→ `JAPAN_FISCAL_MODEL_ADAPTERS[model]` を実行し、
    `applied_inputs` が disposition と一致することを検査したうえで `JapanFiscalScenarioResult` を
    組み立てる。
@@ -1029,58 +1095,20 @@ function japan_fiscal_run(
     coverage = japan_fiscal_coverage(scenario.family, model)
     ts = _jf_result_format_datetime(generated_at)
 
-    if mapping.adoption === :not_adopted
+    preflight = japan_fiscal_preflight(model, scenario)
+    if preflight.rejection_code !== nothing
         return _jf_rejection(
-            :not_adopted,
+            preflight.rejection_code,
             mapping,
             coverage,
             scenario,
             h,
             ts,
-            Symbol[],
-            mapping.reason,
+            preflight.concepts,
+            preflight.reason,
         )
     end
-
-    dispositions = japan_fiscal_assumption_disposition(scenario, model)
-    missing_required = Symbol[
-        d.concept for d in dispositions if d.requirement === :required &&
-            d.assumption_state === :not_specified &&
-            d.model_input !== :not_accepted
-    ]
-    if !isempty(missing_required)
-        return _jf_rejection(
-            :missing_required_assumption,
-            mapping,
-            coverage,
-            scenario,
-            h,
-            ts,
-            missing_required,
-            "family=$(scenario.family) の必須概念 $(missing_required) はモデル $(model) が受理するが、" *
-            "explicit assumption がありません。未指定を 0（変化なし）へ丸めて実行しません" *
-            "（#274 zero_vs_missing）。『変化なし』を主張する場合は magnitude=0.0 の assumption を" *
-            "明示してください。",
-        )
-    end
-    unimplemented = Symbol[
-        d.concept for d in dispositions if d.assumption_state === :explicit &&
-            d.model_input === :conversion_not_implemented
-    ]
-    if !isempty(unimplemented)
-        return _jf_rejection(
-            :conversion_not_implemented,
-            mapping,
-            coverage,
-            scenario,
-            h,
-            ts,
-            unimplemented,
-            "$(unimplemented) は #274 の mapping 上はモデル $(model) が受理する" *
-            "（:requires_structural_conversion）が、adapter が変換（閉じ変数の選択、#274 §5.3）を" *
-            "実装していません。explicit assumption を黙って無視せず実行しません。",
-        )
-    end
+    dispositions = preflight.dispositions
 
     violations = japan_fiscal_validate_claims(
         scenario.family,

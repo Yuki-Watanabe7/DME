@@ -14,12 +14,17 @@ must place this launcher on `PATH` as `dme`; local development may invoke it wit
 ```text
 dme simulate solow [options] --out <dir> [--run-id <id>] [--artifact-sink <uri>]
 dme quality-export --out <dir> [--run-id <id>] [--artifact-sink <uri>]
+dme japan-fiscal run --fre-artifact <path|key> --scenario-set <path|key>
+                     [--input-store <uri>] --out <dir> [--run-id <id>] [--artifact-sink <uri>]
+dme japan-fiscal validate-scenario-set --scenario-set <path|key> [--input-store <uri>]
 ```
 
 The currently supported simulation model is `solow`. It calls the existing public
 `SolowModel` and `simulate` APIs; its equations are not reimplemented in the CLI.
 `dme quality-export` creates the existing `julia-quality-export/v1` placeholder
 using `QualityExport` and `save_quality_export`; it does not run tests.
+`dme japan-fiscal` runs a Japan fiscal scenario set against a fiscal-regime-engine
+acceptance artifact (below).
 
 | Exit code | Meaning | Operator output |
 |---:|---|---|
@@ -77,6 +82,75 @@ records the reserved quality tools as `skipped`; use the quality-capture workflo
 when measurements are required. Its `commit` is `DME_SOURCE_COMMIT` when set (the
 batch image sets it, since the image has no git checkout), else the checkout's HEAD.
 
+## Japan fiscal scenario
+
+Added by [#316](https://github.com/Yuki-Watanabe7/DME/issues/316) and
+[#317](https://github.com/Yuki-Watanabe7/DME/issues/317). The decisions are
+[ADR 0030](adr/0030-japan-fiscal-batch-command.md).
+
+```bash
+dme japan-fiscal validate-scenario-set --scenario-set sets/example.json
+dme japan-fiscal run --fre-artifact fre/artifact.json --scenario-set sets/example.json \
+    --out /var/lib/dme/artifacts
+```
+
+**Inputs.**
+
+- `--fre-artifact` is a fiscal-regime-engine current acceptance artifact. DME accepts
+  `artifact_schema_version` `1.0.0` with snapshot schema `1.6.0`, `1.7.0` or `1.8.0`; any
+  other version is invalid input (`2`). DME reads only the fields it needs for the
+  observed context. It recomputes the snapshot's `semantic_digest` and refuses an
+  artifact whose double run did not reproduce. The context's `snapshot_id` is
+  `fre-snapshot:sha256:<semantic_digest>`. FRE scores are observed context only and
+  never become a magnitude.
+- `--scenario-set` is a `japan-fiscal-scenario-set/1.0.0` document
+  ([schema](../schemas/japan-fiscal-scenario-set-v1.schema.json)). It holds the
+  scenarios with their explicit assumptions, the `assumption_source`, and the cells
+  (scenario, model, horizon; at most 100 cells, horizon 1–200). Unknown or duplicated
+  keys are rejected.
+- Without an input store, both are local paths. With `--input-store
+  s3://<bucket>[/<prefix>]` (or `DME_INPUT_STORE`), both are keys relative to that root,
+  read with a signed GET; `DME_INPUT_STORE_ENDPOINT` selects an S3-compatible server.
+  Inputs larger than 16 MiB are refused.
+
+**`validate-scenario-set`** prints one line of canonical JSON on stdout
+(`japan-fiscal-scenario-set-report/1.0.0`,
+[schema](../schemas/japan-fiscal-scenario-set-report-v1.schema.json)): the document's
+`document_sha256`, each scenario's `assumption_set_hash` (the value `run` writes), and
+for each cell its `case_id` and whether it will be a result or a rejection, with the
+rejection code. It runs no model and writes nothing. An invalid document exits `2`
+with the reason on stderr and nothing on stdout.
+
+**`run`** runs every cell and writes:
+
+```text
+<out>/japan-fiscal/handoff/index.json          # japan-fiscal-scenario-handoff/1.0.0
+<out>/japan-fiscal/handoff/{contracts,scenarios,artifacts,negative}/*.json
+<out>/japan-fiscal/run-manifest.json
+```
+
+- A cell the model cannot represent (`not_adopted`), a cell without a required
+  assumption (`missing_required_assumption`; the missing value is never taken as
+  `0`), and a cell whose assumption has no conversion (`conversion_not_implemented`)
+  are rejection artifacts in the bundle. The run still exits `0`.
+- A model failure exits `3`.
+- `<out>/japan-fiscal` must not exist; otherwise the run is refused (`2`).
+- Before publication the bundle is reloaded the way a consumer loads it.
+- The bundle contains no URI and no host path.
+- The run manifest lists every bundle file, `index.json` last. Its `command.arguments`
+  record each input as `{source, location, sha256, bytes}`: `location` is the
+  `s3://` object for the input store and `null` for a local file.
+- With a sink, the bundle is published to
+  `<prefix>/runs/<run-id>/japan-fiscal/handoff/…` and the manifest to
+  `<prefix>/runs/<run-id>/japan-fiscal/run-manifest.json`.
+
+| Exit code | `dme japan-fiscal run` |
+|---:|---|
+| `0` | The bundle and manifest were written (and published), whether the cells are results or rejections. |
+| `2` | Invalid input: a missing file or object, an unsupported FRE version, an FRE artifact that is not reproducible or whose snapshot does not match its digest, a scenario set that violates its schema, or an existing `<out>/japan-fiscal`. No manifest is written. |
+| `3` | A model failed. A failed manifest is written (and published). |
+| `4` | Writing the bundle, publishing it, or reading the input store failed (including a reused run id). |
+
 ## Run bundle: run manifest, run identity and artifact sink
 
 Added by [#252](https://github.com/Yuki-Watanabe7/DME/issues/252) without changing the
@@ -85,7 +159,7 @@ paths above. The decision and the rejected alternatives are
 
 **Run manifest.** After its artifact, each command writes `run-manifest.json` into the
 same directory (`<out>/simulation/solow/run-manifest.json`,
-`<out>/quality/run-manifest.json`). It is the last file of the run bundle and follows
+`<out>/quality/run-manifest.json`, `<out>/japan-fiscal/run-manifest.json`). It is the last file of the run bundle and follows
 [`schemas/dme-run-manifest-v1.schema.json`](../schemas/dme-run-manifest-v1.schema.json)
 (`dme-run-manifest/v1`):
 
@@ -94,7 +168,7 @@ same directory (`<out>/simulation/solow/run-manifest.json`,
 | `run_id`, `run_id_source` | Run identity and where it came from (below). |
 | `status`, `exit_code`, `failure` | `succeeded` / `failed`, the CLI exit code, and for a failure only its category (`model_error`, `artifact_io_error`, `unexpected_error`). Error text stays on stderr. |
 | `started_at`, `finished_at` | UTC timestamps. |
-| `command` | Command name, model, and the effective option values (defaults included). `--out`, `--run-id` and `--artifact-sink` are not recorded. |
+| `command` | Command name, model, and the effective option values (defaults included). `--out`, `--run-id`, `--artifact-sink` and `--input-store` are not recorded; `japan-fiscal` records its inputs by digest. |
 | `source` | Repository, source commit (`DME_SOURCE_COMMIT` in the image, else `git rev-parse HEAD`), DME and Julia versions. |
 | `image` | `DME_IMAGE_VERSION` and, on ECS, the image digest from the task metadata. |
 | `execution` | `local` or `ecs`; on ECS the task ARN, cluster, task definition family/revision, container name, log group and log stream. |
@@ -126,7 +200,7 @@ The deployment contract is in [the batch container guide](deployment/batch_conta
 
 ## Output-directory resolution
 
-For both commands, directory selection follows this precedence:
+For every command, directory selection follows this precedence:
 
 1. `--out <dir>`
 2. `DME_ARTIFACT_OUTDIR`

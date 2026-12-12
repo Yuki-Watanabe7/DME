@@ -11,11 +11,15 @@ const _DME_CLI_USAGE = """
 Usage:
   dme simulate solow [options] [--out DIR] [--run-id ID] [--artifact-sink URI]
   dme quality-export [--out DIR] [--run-id ID] [--artifact-sink URI]
+  dme japan-fiscal run --fre-artifact PATH --scenario-set PATH [options]
+  dme japan-fiscal validate-scenario-set --scenario-set PATH [--input-store URI]
   dme --help
 
 Commands:
   simulate solow    Run the built-in Solow baseline simulation and write a JSON artifact.
   quality-export    Write the Julia quality-export placeholder artifact without running tests.
+  japan-fiscal      Run a Japan fiscal scenario set against an FRE acceptance artifact and
+                    write the handoff bundle, or validate a scenario set.
 
 Output directory:
   --out DIR takes precedence over DME_ARTIFACT_OUTDIR. If neither is set,
@@ -28,7 +32,8 @@ Run identity and artifact sink:
   --artifact-sink s3://BUCKET[/PREFIX] (or DME_ARTIFACT_SINK) also publishes the
   run bundle to BUCKET/PREFIX/runs/ID/ without overwriting existing objects.
 
-Run `dme simulate solow --help` for simulation options.
+Run `dme simulate solow --help` for simulation options and
+`dme japan-fiscal --help` for the Japan fiscal command.
 """
 
 const _DME_CLI_SOLOW_USAGE = """
@@ -126,6 +131,10 @@ function _dme_dispatch(args::Vector{String}, stdout::IO, stderr::IO, env, transp
             return 0
         end
         return _dme_quality_export(rest, stdout, stderr, env, transport)
+    elseif command == "japan-fiscal"
+        # Defined in batch/japan_fiscal_command.jl, which is included after the
+        # Japan fiscal scenario code it calls.
+        return _dme_japan_fiscal(args[2:end], stdout, stderr, env, transport)
     end
 
     throw(_DmeCliUsageError("unknown command: $command"))

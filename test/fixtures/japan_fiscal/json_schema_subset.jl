@@ -7,7 +7,8 @@
 # 出力が乖離していないことを CI で検査するため、テスト側でこの最小 validator を用いる。
 #
 # 対応キーワード: `$ref`（`#/$defs/...` のみ）・`type`・`enum`・`const`・`properties`・`required`・
-# `additionalProperties`・`propertyNames`・`items`・`oneOf`・`pattern`・`minItems`・`minLength`・`minimum`。
+# `additionalProperties`・`propertyNames`・`items`・`oneOf`・`pattern`・`minItems`・`maxItems`・`minLength`・
+# `minimum`・`maximum`。
 # 注釈（`$schema`・`$id`・`$defs`・`title`・`description`・`x-*`）は無視する。これ以外のキーワードが
 # schema に現れた場合は `jf_schema_unsupported_keywords` が列挙し、テストが失敗する（黙って無視しない）。
 
@@ -26,8 +27,10 @@ const _JF_SCHEMA_ASSERTIONS = Set([
     "oneOf",
     "pattern",
     "minItems",
+    "maxItems",
     "minLength",
     "minimum",
+    "maximum",
 ])
 const _JF_SCHEMA_ANNOTATIONS = Set(["\$schema", "\$id", "\$defs", "title", "description"])
 
@@ -123,9 +126,14 @@ function _jf_schema_check!(errs::Vector{String}, raw, x, path::String, root)
     if _jf_schema_is_number(x) && haskey(node, "minimum") && x < node["minimum"]
         push!(errs, "$(path): minimum $(node["minimum"]) 未満（実値: $(x)）")
     end
+    if _jf_schema_is_number(x) && haskey(node, "maximum") && x > node["maximum"]
+        push!(errs, "$(path): maximum $(node["maximum"]) 超（実値: $(x)）")
+    end
     if x isa AbstractVector
         haskey(node, "minItems") && length(x) < node["minItems"] &&
             push!(errs, "$(path): minItems $(node["minItems"]) 未満")
+        haskey(node, "maxItems") && length(x) > node["maxItems"] &&
+            push!(errs, "$(path): maxItems $(node["maxItems"]) 超")
         if haskey(node, "items")
             for (i, v) in enumerate(x)
                 _jf_schema_check!(errs, node["items"], v, "$(path)[$(i)]", root)

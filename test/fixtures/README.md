@@ -21,7 +21,7 @@
 | `estat/` | **public-statistics-derived** | 下の「e-Stat 形式の4表」を参照してください。 |
 | `events/` | synthetic | 各ファイルの `source.description` に「synthetic fixture」「fictional」と書いています。 |
 | `fred/` | **public-statistics-derived**（5系列）と synthetic（2系列） | 下の「FRED 形式の5系列」を参照してください。DRTSCILM・NFCI の2系列は title に "fixture illustrative values, not real observations" と書いています。 |
-| `japan_fiscal/` | synthetic | [`japan_fiscal/README.md`](japan_fiscal/README.md) を参照してください（FRE context は架空の snapshot です）。 |
+| `japan_fiscal/` | synthetic | [`japan_fiscal/README.md`](japan_fiscal/README.md) を参照してください（FRE context は架空の snapshot です）。`fre_acceptance/` は FRE の架空 fixture（FY2100–FY2104）を FRE 自身のコードで評価した acceptance artifact です（[`japan_fiscal/fre_acceptance/README.md`](japan_fiscal/fre_acceptance/README.md)）。 |
 | `keen/` | synthetic | 4系列とも、Keen 実証の fixture 経路のために決定的に生成した値です（#120）。title に "synthetic fixture values, not real observations" と書いています。 |
 | `llm/` | synthetic | 固定の LLM 応答です。[`llm/keen_empirical/README.md`](llm/keen_empirical/README.md) と [`llm/keen_sfc/README.md`](llm/keen_sfc/README.md) を参照してください。 |
 | `pne/` | synthetic と **withheld** | `producer/` と `sector_output_path/` は架空の経済です（各 README）。`official_jp/` は withheld で、公式 Japan IO 表の identity metadata だけを commit しています（[`pne/official_jp/README.md`](pne/official_jp/README.md)）。`golden/` と `mappings/` は、これらから再生成した出力です。 |

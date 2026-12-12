@@ -13,6 +13,8 @@ Japan Fiscal Scenario Lab の deterministic E2E fixture と、Market Analyzer �
 | `japan_fiscal_fixture_cases.jl` | ヘルパ | `inputs/` → `JapanFiscalHandoffCase`（テストと `regenerate.jl` が共有） |
 | `json_schema_subset.jl` | ヘルパ | `schemas/japan-fiscal-scenario-*.schema.json` が使うキーワードだけを解釈する最小 validator |
 | `regenerate.jl` | スクリプト | `handoff/v1/` と `invalid_inputs/` を再生成する |
+| `fre_acceptance/` | 入力（FRE が生成） | `dme japan-fiscal run` の入力になる FRE current acceptance artifact。**synthetic**（FRE の架空 fixture を FRE 自身のコードで評価した出力）。[`fre_acceptance/README.md`](fre_acceptance/README.md)（Issue #316） |
+| `scenario_set/example.json` | 入力（手で管理） | scenario set 文書（`japan-fiscal-scenario-set/1.0.0`）の例。**synthetic**（magnitude は `inputs/assumptions/` と同じ fixture の既定値）。結果・`not_adopted`・必須 assumption の欠落を含む（Issue #317） |
 
 ## 再生成
 

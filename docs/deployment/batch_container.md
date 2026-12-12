@@ -112,7 +112,7 @@ from the first failed image.
 | Path | Needed by | On ECS |
 |---|---|---|
 | `/var/lib/dme/artifacts` (or the `--out` / `DME_ARTIFACT_OUTDIR` path) | every command | a task volume at this path, writable by UID 10001 |
-| `/tmp` | runs that make HTTP calls: the artifact sink, the ECS task metadata, and the task-role credentials. On the first request of each process, Julia's HTTP client (Downloads.jl / NetworkOptions) writes its bundled SSH known-hosts list to a temp file; without a writable `/tmp` the request fails with `SystemError: mktemp: Read-only file system` (unchanged in Julia 1.13.1). | a scratch task volume at `/tmp` (Fargate has no tmpfs) |
+| `/tmp` | runs that make HTTP calls: the artifact sink, the input store (`dme japan-fiscal run`), the ECS task metadata, and the task-role credentials. On the first request of each process, Julia's HTTP client (Downloads.jl / NetworkOptions) writes its bundled SSH known-hosts list to a temp file; without a writable `/tmp` the request fails with `SystemError: mktemp: Read-only file system` (unchanged in Julia 1.13.1). | a scratch task volume at `/tmp` (Fargate has no tmpfs) |
 
 Nothing else is written. A filesystem-only run (no sink, outside ECS) works with
 `readonlyRootFilesystem` and only the artifact volume; on ECS always provide both,
@@ -150,6 +150,26 @@ in short:
 A consumer lists `runs/`, reads each `run-manifest.json`, and uses only runs whose
 manifest exists and says `succeeded`; `artifacts[].sha256` verifies each object.
 There is no mutable "latest" object.
+
+### Inputs from an input store (`dme japan-fiscal run`)
+
+`dme japan-fiscal run` reads two documents produced outside DME: an FRE acceptance
+artifact and a scenario set ([ADR 0030](../adr/0030-japan-fiscal-batch-command.md)).
+On ECS, set `DME_INPUT_STORE=s3://<bucket>[/<prefix>]` and pass the two documents as
+keys relative to it (`--fre-artifact fre/<…>.json --scenario-set sets/<…>.json`).
+
+- The task role needs `s3:GetObject` on the input keys. Without `s3:ListBucket`, S3
+  answers 403 for a missing key and the run exits `4` instead of `2`.
+- Inputs are read before the run starts. An invalid or missing input exits `2` with no
+  manifest. An input-store read failure exits `4`, also with no manifest.
+- The run manifest records each input's `s3://` object, SHA-256 and size.
+- The handoff bundle is published under `runs/<run-id>/japan-fiscal/`; its index is
+  `runs/<run-id>/japan-fiscal/handoff/index.json`.
+
+`scripts/verify_japan_fiscal_sink.sh` checks this path with the host's Julia against
+the same throwaway S3-compatible server as step 9 below. It checks reading from the
+input store, publication, loading the bundle fetched back from the server, refusing a
+reused run id (`4`), and refusing a missing key (`2`).
 
 ## Stopping a task
 

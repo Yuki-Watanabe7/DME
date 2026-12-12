@@ -1,0 +1,146 @@
+{
+  "schema_version": "japan-fiscal-scenario-set/1.0.0",
+  "set_id": "jf-synthetic-example",
+  "name": "合成の scenario set（テスト・例示用）",
+  "notes": "synthetic（ADR 0028 §1）。magnitude はすべて fixture の既定値で、観測値・推計値・推奨値ではない。結果・not_adopted・必須 assumption の欠落を 1 つの set に含める。",
+  "assumption_source": "fixture",
+  "scenarios": [
+    {
+      "scenario_id": "f2-consolidation",
+      "family": "fiscal_consolidation",
+      "name": "財政再建（歳出削減と増税）",
+      "notes": "synthetic。",
+      "assumptions": [
+        {
+          "assumption_id": "f2c-spending",
+          "concept": "government_spending",
+          "direction": "down",
+          "magnitude": -2.0,
+          "magnitude_source": "assumed_default",
+          "notes": "synthetic（fixture の既定値。観測値ではない）。",
+          "unit": "level または ratio to GDP"
+        },
+        {
+          "assumption_id": "f2c-tax",
+          "concept": "tax",
+          "direction": "up",
+          "magnitude": 0.01,
+          "magnitude_source": "assumed_default",
+          "notes": "synthetic（fixture の既定値。観測値ではない）。",
+          "unit": "ratio（税率）または level（定額税）"
+        }
+      ]
+    },
+    {
+      "scenario_id": "f2-spending-only",
+      "family": "fiscal_consolidation",
+      "name": "財政再建（歳出削減のみ。税の assumption を置かない）",
+      "notes": "synthetic。必須概念 tax の assumption が無いので、SIM の cell は missing_required_assumption の rejection になる（0 で補わない）。",
+      "assumptions": [
+        {
+          "assumption_id": "f2s-spending",
+          "concept": "government_spending",
+          "direction": "down",
+          "magnitude": -2.0,
+          "magnitude_source": "assumed_default",
+          "notes": "synthetic（fixture の既定値。観測値ではない）。",
+          "unit": "level または ratio to GDP"
+        }
+      ]
+    },
+    {
+      "scenario_id": "f3-repression",
+      "family": "financial_repression",
+      "name": "金融抑圧",
+      "notes": "synthetic。",
+      "assumptions": [
+        {
+          "assumption_id": "f3r-policy-rate",
+          "concept": "policy_rate",
+          "direction": "down",
+          "magnitude": -0.25,
+          "magnitude_source": "assumed_default",
+          "notes": "synthetic（fixture の既定値。観測値ではない）。",
+          "unit": "%pt (annualized)"
+        },
+        {
+          "assumption_id": "f3r-inflation",
+          "concept": "inflation",
+          "direction": "up",
+          "magnitude": 1.0,
+          "magnitude_source": "assumed_default",
+          "notes": "synthetic（fixture の既定値。観測値ではない）。",
+          "unit": "%pt (annualized)"
+        },
+        {
+          "assumption_id": "f3r-cb-absorption",
+          "concept": "cb_jgb_absorption",
+          "direction": "up",
+          "magnitude": 2.0,
+          "magnitude_source": "assumed_default",
+          "notes": "synthetic（fixture の既定値。観測値ではない）。",
+          "unit": "level（残高）または ratio to outstanding JGB"
+        }
+      ]
+    },
+    {
+      "scenario_id": "f5-funding-cost",
+      "family": "jgb_funding_cost",
+      "name": "JGB funding-cost の上昇",
+      "notes": "synthetic。",
+      "assumptions": [
+        {
+          "assumption_id": "f5f-long-rate",
+          "concept": "long_rate_funding_condition",
+          "direction": "up",
+          "magnitude": 50.0,
+          "magnitude_source": "assumed_default",
+          "notes": "synthetic（fixture の既定値。観測値ではない）。",
+          "unit": "bp"
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "scenario_id": "f2-consolidation",
+      "model": "sim",
+      "horizon": 20
+    },
+    {
+      "scenario_id": "f2-consolidation",
+      "model": "islm",
+      "horizon": 12
+    },
+    {
+      "scenario_id": "f2-consolidation",
+      "model": "new_keynesian",
+      "horizon": 20
+    },
+    {
+      "scenario_id": "f2-spending-only",
+      "model": "sim",
+      "horizon": 20
+    },
+    {
+      "scenario_id": "f3-repression",
+      "model": "new_keynesian",
+      "horizon": 20
+    },
+    {
+      "scenario_id": "f3-repression",
+      "model": "capex_credit_cycle",
+      "horizon": 20
+    },
+    {
+      "scenario_id": "f5-funding-cost",
+      "model": "capex_credit_cycle",
+      "horizon": 20
+    },
+    {
+      "scenario_id": "f5-funding-cost",
+      "model": "keen",
+      "horizon": 40
+    }
+  ]
+}

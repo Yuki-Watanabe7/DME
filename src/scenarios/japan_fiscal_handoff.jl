@@ -221,6 +221,57 @@ function japan_fiscal_handoff_case_summary(d::AbstractDict)
     return common
 end
 
+"""
+    japan_fiscal_handoff_derived_tags(artifact_dict, scenario) -> Vector{Symbol}
+
+artifact（`to_dict` の出力）と scenario の内容から機械的に決まる tag（`JAPAN_FISCAL_HANDOFF_CASE_TAGS`）を
+返す（Issue #316）。`load_japan_fiscal_handoff` が検査する条件と同じ規則で導くため、返した tag は常に
+内容と整合する。他の case との関係で決まる `:fre_context_variant` は返さない。
+"""
+function japan_fiscal_handoff_derived_tags(d::AbstractDict, scenario::JapanFiscalScenario)
+    tags = Symbol[]
+    kind = d["artifact_kind"]
+    representability = d["coverage"]["representability"]
+    if kind == "result"
+        representability == "representable" && push!(tags, :representable)
+        representability == "partial" && push!(tags, :partial)
+        disposition = d["assumption_disposition"]
+        any(
+            x -> x["requirement"] == "optional" && x["model_input"] == "held_at_baseline",
+            disposition,
+        ) && push!(tags, :optional_concept_held_at_baseline)
+        any(
+            x -> x["assumption_state"] == "explicit" && x["model_input"] == "not_accepted",
+            disposition,
+        ) && push!(tags, :explicit_assumption_not_accepted)
+    else
+        code = d["rejection_code"]
+        if code == "not_adopted"
+            representability == "not_representable" && push!(tags, :not_representable)
+            representability == "partial" && push!(tags, :partial_not_adopted)
+        else
+            push!(tags, Symbol(code))
+        end
+    end
+    if scenario.fre_context === nothing
+        push!(tags, :missing_fre_context)
+    elseif scenario.fre_context.regime_determination === :unavailable
+        push!(tags, :fre_unavailable)
+    end
+    any(a -> a.magnitude == 0.0, scenario.assumptions) &&
+        push!(tags, :explicit_zero_assumption)
+    return sort(unique(tags))
+end
+
+"negative artifact の生成元にできる result か（time_path で、必須概念の `:applied` を持つ）。"
+_jf_handoff_negative_eligible(r) =
+    r isa JapanFiscalScenarioResult &&
+    r.result_shape === :time_path &&
+    any(
+        d -> d.requirement === :required && d.model_input === :applied,
+        r.assumption_disposition,
+    )
+
 # ===========================================================================
 # negative artifacts（consumer の fail closed 検証用）
 # ===========================================================================
@@ -414,20 +465,32 @@ end
 _jf_sha256_bytes(bytes) = "sha256:" * bytes2hex(SHA.sha256(bytes))
 
 """
-    build_japan_fiscal_handoff(cases; generated_at, negative_source_case_id=nothing)
-        -> Dict{String,Any}
+    build_japan_fiscal_handoff(cases; generated_at, negative_source_case_id=nothing,
+                               derive_tags=false) -> Dict{String,Any}
 
 `cases` を実行し、bundle の全ファイルを `相対パス => JSON 値（Dict）` として返す（`"index.json"`
 を含む）。ファイルを書かない。同一の `cases`・`generated_at` から常に同一の内容を返す。
 
 `negative_source_case_id` を与えると、その case の result から negative artifact
-（`JAPAN_FISCAL_HANDOFF_NEGATIVE_KINDS`）を生成して `negative/` に含める。
+（`JAPAN_FISCAL_HANDOFF_NEGATIVE_KINDS`）を生成して `negative/` に含める。`:auto` を与えると、
+`cases` の順で最初の「time_path で必須概念の `:applied` を持つ result」を生成元にする（該当する
+case が無ければ negative artifact を含めない。Issue #316 の batch コマンドが使う）。
+
+`derive_tags = true` のとき、各 case の tag に `japan_fiscal_handoff_derived_tags` の tag を加える。
 """
 function build_japan_fiscal_handoff(
     cases::Vector{JapanFiscalHandoffCase};
     generated_at::DateTime,
-    negative_source_case_id::Union{AbstractString, Nothing} = nothing,
+    negative_source_case_id::Union{AbstractString, Symbol, Nothing} = nothing,
+    derive_tags::Bool = false,
 )
+    negative_source_case_id isa Symbol &&
+        negative_source_case_id !== :auto &&
+        throw(
+            ArgumentError(
+                "build_japan_fiscal_handoff: negative_source_case_id は case_id・:auto・nothing のいずれかです",
+            ),
+        )
     isempty(cases) && throw(ArgumentError("build_japan_fiscal_handoff: cases が空です"))
     ids = [c.case_id for c in cases]
     length(unique(ids)) == length(ids) ||
@@ -501,13 +564,23 @@ function build_japan_fiscal_handoff(
         results[c.case_id] = r
         path = "artifacts/$(c.case_id).json"
         files[path] = to_dict(r)
+        tags =
+            derive_tags ?
+            sort(
+                unique(
+                    vcat(
+                        c.tags,
+                        japan_fiscal_handoff_derived_tags(files[path], c.scenario),
+                    ),
+                ),
+            ) : c.tags
         push!(
             case_entries,
             merge(
                 Dict{String, Any}(
                     "case_id" => c.case_id,
                     "purpose" => c.purpose,
-                    "tags" => _jf_syms(c.tags),
+                    "tags" => _jf_syms(tags),
                     "scenario_id" => c.scenario.scenario_id,
                     "model" => String(c.model),
                     "horizon" => c.horizon,
@@ -519,6 +592,10 @@ function build_japan_fiscal_handoff(
     end
 
     negatives = Any[]
+    if negative_source_case_id === :auto
+        i = findfirst(c -> _jf_handoff_negative_eligible(results[c.case_id]), cases)
+        negative_source_case_id = i === nothing ? nothing : cases[i].case_id
+    end
     if negative_source_case_id !== nothing
         haskey(results, negative_source_case_id) || throw(
             ArgumentError(
@@ -593,6 +670,20 @@ function write_japan_fiscal_handoff(
         cases;
         generated_at = generated_at,
         negative_source_case_id = negative_source_case_id,
+    )
+    return _jf_write_handoff_files(dir, files)
+end
+
+"""
+`build_japan_fiscal_handoff` の結果（`相対パス => JSON 値`）を `dir` へ正準 JSON で書く。`dir` は
+存在してはならない。同じ親ディレクトリの一時ディレクトリへ全ファイルを書いてから `mv` で確定させる
+（途中で失敗した bundle を残さない）。`dir` を返す。
+"""
+function _jf_write_handoff_files(dir::AbstractString, files::AbstractDict)
+    ispath(dir) && throw(
+        ArgumentError(
+            "write_japan_fiscal_handoff: $(dir) は既に存在します（上書きしません）",
+        ),
     )
     parent = dirname(abspath(dir))
     mkpath(parent)

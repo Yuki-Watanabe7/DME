@@ -34,6 +34,49 @@ function json_read(s, ::Type{Dict{String, Any}})
 end
 
 """
+同じ object に同じキーが2回現れたら拒否する、`json_read_strict` 専用の dict 型。JSON.jl は
+`dicttype` の `setindex!` で値を入れるため、ここで重複を検出できる（既定の `Dict` は後勝ち）。
+"""
+struct _JsonNoDuplicateKeys <: AbstractDict{String, Any}
+    entries::Dict{String, Any}
+end
+_JsonNoDuplicateKeys() = _JsonNoDuplicateKeys(Dict{String, Any}())
+function Base.setindex!(d::_JsonNoDuplicateKeys, value, key::AbstractString)
+    haskey(d.entries, key) &&
+        throw(ArgumentError("JSON object に同じキーが2回現れます: $(repr(String(key)))"))
+    d.entries[String(key)] = value
+    return d
+end
+Base.length(d::_JsonNoDuplicateKeys) = length(d.entries)
+Base.iterate(d::_JsonNoDuplicateKeys, state...) = iterate(d.entries, state...)
+Base.haskey(d::_JsonNoDuplicateKeys, key) = haskey(d.entries, key)
+Base.get(d::_JsonNoDuplicateKeys, key, default) = get(d.entries, key, default)
+Base.getindex(d::_JsonNoDuplicateKeys, key) = d.entries[key]
+
+_json_plain(x::_JsonNoDuplicateKeys) =
+    Dict{String, Any}(k => _json_plain(v) for (k, v) in x.entries)
+_json_plain(x::AbstractVector) = Any[_json_plain(v) for v in x]
+_json_plain(x) = x
+
+"""
+    json_read_strict(s) -> Dict{String,Any} / Vector{Any} / scalar
+
+外部から受け取る文書（scenario set・fiscal-regime-engine の acceptance artifact など）を読む。
+`json_read` と異なり、同じ object に同じキーが2回現れる文書を `ArgumentError` で拒否する
+（後勝ちで黙って読むと、人がレビューした値と DME が使う値が食い違いうる）。object は
+`Dict{String,Any}`、array は `Vector{Any}` で返す。末尾の余分な文字・`NaN` / `Inf` も拒否する。
+"""
+function json_read_strict(s)
+    parsed = try
+        JSON.parse(s; dicttype = _JsonNoDuplicateKeys)
+    catch error
+        error isa ArgumentError && rethrow()
+        throw(ArgumentError("JSON として読めません: $(sprint(showerror, error))"))
+    end
+    return _json_plain(parsed)
+end
+
+"""
     json_write(x) -> String
 
 `x` をコンパクトな JSON 文字列にする。`NaN` / `Inf` は `ArgumentError`。
