@@ -130,6 +130,30 @@ julia --project=. examples/japan_fiscal_scenario_lab_demo.jl
 julia --project=. test/fixtures/japan_fiscal/regenerate.jl
 ```
 
+### 3.3 batch コマンド（Issue #316・#317）
+
+PAP の batch run は Julia 式を書かずに bundle を作る。FRE の current acceptance artifact と scenario set 文書
+（`japan-fiscal-scenario-set/1.0.0`）を入力にとり、すべての cell を実行して bundle と run manifest を書く。
+
+```bash
+dme japan-fiscal validate-scenario-set --scenario-set test/fixtures/japan_fiscal/scenario_set/example.json
+dme japan-fiscal run --fre-artifact test/fixtures/japan_fiscal/fre_acceptance/primary-fy2103/artifact.json \
+    --scenario-set test/fixtures/japan_fiscal/scenario_set/example.json --out out
+# → out/japan-fiscal/handoff/index.json・out/japan-fiscal/run-manifest.json
+```
+
+batch コマンドが作る bundle は、本書の bundle と次の点が異なる（契約の版は同じ 1.0.0）。
+
+- **FRE context**: acceptance artifact から作り、全 scenario に同じものを付ける。`snapshot_id` は
+  `fre-snapshot:sha256:<semantic_digest>`。
+- **case_id と tag**: case_id は `<scenario_id>.<model の _ を - にしたもの>.h<horizon>`。tag は artifact の内容から
+  導出する（`build_japan_fiscal_handoff(...; derive_tags = true)`）。
+- **negative artifact**: cell の順で最初に適格な result から作る（`negative_source_case_id = :auto`）。適格な
+  cell が無ければ置かない。
+
+決定と入力の扱いは [ADR 0030](../adr/0030-japan-fiscal-batch-command.md)、終了コードと出力パスは
+[DME CLI](../cli.md) を参照。
+
 ---
 
 ## 4. artifact schema / version
@@ -354,7 +378,11 @@ Keen の均衡計算など）の浮動小数点の最終桁が CPU アーキテ�
 | `JAPAN_FISCAL_HANDOFF_SCHEMA_VERSION`・`JAPAN_FISCAL_HANDOFF_JSON_SCHEMA`・`JAPAN_FISCAL_SCENARIO_JSON_SCHEMA`・`JAPAN_FISCAL_RESULT_ARTIFACT_JSON_SCHEMA` | 契約 version と schema のパス |
 | `JAPAN_FISCAL_HANDOFF_CASE_TAGS`・`JAPAN_FISCAL_HANDOFF_NEGATIVE_KINDS` | case tag・negative artifact の語彙 |
 | `JapanFiscalHandoffCase` | bundle に含める 1 実行（scenario × model × horizon × tags） |
-| `build_japan_fiscal_handoff(cases; generated_at, negative_source_case_id)` | bundle の全ファイルを in-memory で構築 |
+| `build_japan_fiscal_handoff(cases; generated_at, negative_source_case_id, derive_tags)` | bundle の全ファイルを in-memory で構築（`negative_source_case_id = :auto` は最初の適格な result、`derive_tags = true` は内容から tag を導出） |
+| `japan_fiscal_handoff_derived_tags(artifact_dict, scenario)` | artifact の内容から導出できる case tag（load 時の整合検査と同じ規則） |
+| `japan_fiscal_preflight(model, scenario)` | モデルを実行せずに、`japan_fiscal_run` が返す rejection の種類と関係する concept を判定する |
+| `japan_fiscal_fre_context_from_acceptance(doc)`・`japan_fiscal_fre_semantic_digest(snapshot)` | FRE current acceptance artifact から observed context を作る（ADR 0030） |
+| `JapanFiscalScenarioSet`・`read_japan_fiscal_scenario_set`・`japan_fiscal_scenario_set_report` ほか | scenario set 文書の decode・検証レポート（ADR 0030） |
 | `write_japan_fiscal_handoff(dir, cases; generated_at, negative_source_case_id)` | bundle を書く（上書きしない・一時ディレクトリから確定） |
 | `load_japan_fiscal_handoff(dir)` → `JapanFiscalHandoffBundle` | fail closed で読む |
 | `replay_japan_fiscal_handoff_case(bundle, case_id; rtol, atol)` → `JapanFiscalReplayReport` | 保存済み scenario から再実行して比較 |

@@ -356,6 +356,30 @@ export
     write_japan_fiscal_handoff,
     load_japan_fiscal_handoff,
     replay_japan_fiscal_handoff_case,
+    japan_fiscal_handoff_derived_tags,
+    japan_fiscal_preflight,
+    # Japan Fiscal Scenario Lab: FRE acceptance artifact reader・scenario set・batch command
+    # （src/scenarios/japan_fiscal_fre_acceptance.jl・japan_fiscal_scenario_set.jl・
+    # src/batch/japan_fiscal_command.jl、Issue #316・#317、ADR 0030）
+    JAPAN_FISCAL_FRE_ACCEPTANCE_ARTIFACT_VERSIONS,
+    JAPAN_FISCAL_FRE_SNAPSHOT_SCHEMA_VERSIONS,
+    JAPAN_FISCAL_FRE_SNAPSHOT_ID_PREFIX,
+    japan_fiscal_fre_semantic_digest,
+    japan_fiscal_fre_context_from_acceptance,
+    JAPAN_FISCAL_SCENARIO_SET_SCHEMA_VERSION,
+    JAPAN_FISCAL_SCENARIO_SET_JSON_SCHEMA,
+    JAPAN_FISCAL_SCENARIO_SET_REPORT_SCHEMA_VERSION,
+    JAPAN_FISCAL_SCENARIO_SET_REPORT_JSON_SCHEMA,
+    JAPAN_FISCAL_SCENARIO_SET_MAX_CELLS,
+    JAPAN_FISCAL_SCENARIO_SET_MAX_HORIZON,
+    JapanFiscalScenarioSetCell,
+    JapanFiscalScenarioSet,
+    japan_fiscal_scenario_set_from_dict,
+    read_japan_fiscal_scenario_set,
+    japan_fiscal_scenario_set_case_id,
+    japan_fiscal_scenario_set_with_fre_context,
+    japan_fiscal_scenario_set_cases,
+    japan_fiscal_scenario_set_report,
     # PNE sector-output-path の受理・cross-model mapping artifact・互換性判定
     # （src/scenarios/pne_sector_output_path.jl・cross_model_mapping.jl・
     # cross_model_compatibility.jl、Issue #281 / `PN-1`。設計 docs/architecture/
@@ -1402,5 +1426,22 @@ include("./scenarios/japan_fiscal_result.jl")
 # artifacts/json_canonical.jl（canonical_json_bytes）。versioned consumer bundle の生成・
 # fail closed load・replay を提供する)
 include("./scenarios/japan_fiscal_handoff.jl")
+
+# Japan Fiscal Scenario Lab: fiscal-regime-engine の current acceptance artifact から observed context を
+# 作る reader（Issue #316。depends on scenarios/japan_fiscal_scenario_schema.jl（JapanFiscalFREContext）・
+# artifacts/json_io.jl・SHA。FRE の semantic_digest を再計算して snapshot_id を
+# `fre-snapshot:sha256:<semantic_digest>` にする）
+include("./scenarios/japan_fiscal_fre_acceptance.jl")
+
+# Japan Fiscal Scenario Lab: scenario set 文書（Issue #317。depends on
+# scenarios/japan_fiscal_scenario_schema.jl（scenario・assumption の decode）・
+# scenarios/japan_fiscal_result.jl（japan_fiscal_preflight）・scenarios/japan_fiscal_handoff.jl
+# （JapanFiscalHandoffCase・契約 version）。PAP が pin する検証レポートを作る）
+include("./scenarios/japan_fiscal_scenario_set.jl")
+
+# `dme japan-fiscal`（Issue #316・#317。depends on cli.jl（_dme_execute_run・exit code）・
+# batch/artifact_sink.jl（input store の S3 GET）・上の Japan fiscal 一式。FRE acceptance artifact と
+# scenario set を受け取り、handoff bundle を run manifest とともに publish する）
+include("./batch/japan_fiscal_command.jl")
 
 end

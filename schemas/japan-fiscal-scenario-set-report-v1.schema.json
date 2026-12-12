@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Yuki-Watanabe7/DME/blob/develop/schemas/japan-fiscal-scenario-set-report-v1.schema.json",
+  "title": "Japan fiscal scenario set validation report (japan-fiscal-scenario-set-report/1.0.0)",
+  "description": "`dme japan-fiscal validate-scenario-set` が stdout に書く検証レポート（RFC 8785 正準 JSON）。PAP は scenarios[].assumption_set_hash・cells・assumption_source・document_sha256 を pin に写す。モデルは実行せず、各 cell が result になるか、どの rejection になるかを `japan_fiscal_run` と同じ判定（japan_fiscal_preflight）で示す。不正な文書ではレポートを書かず exit code 2 で終わる。DME 側の実装は src/scenarios/japan_fiscal_scenario_set.jl。",
+  "x-contract-version": "japan-fiscal-scenario-set-report/1.0.0",
+  "x-semantic-invariants": [
+    "scenarios[].assumption_set_hash は、同じ文書を `dme japan-fiscal run` が実行したときの scenario artifact・result / rejection artifact の assumption_set_hash と一致する（FRE context に依存しない）。",
+    "document_sha256 は scenario set 文書のバイト列（正準化しない）の SHA-256。",
+    "cells[] は文書の cells[] と同じ順・同じ件数。case_id は handoff bundle の artifacts/<case_id>.json と index.cases[].case_id に一致する。",
+    "artifact_kind が result のとき rejection_code は null で concepts は空。rejection のとき rejection_code は not_adopted・missing_required_assumption・conversion_not_implemented のいずれか。concepts は missing_required_assumption では欠けた必須概念、conversion_not_implemented では変換が未実装の explicit 概念、not_adopted では空。"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_schema_version",
+    "status",
+    "scenario_set_schema_version",
+    "contract_versions",
+    "set_id",
+    "assumption_source",
+    "document_sha256",
+    "scenarios",
+    "cells"
+  ],
+  "properties": {
+    "report_schema_version": {
+      "const": "japan-fiscal-scenario-set-report/1.0.0"
+    },
+    "status": {
+      "const": "valid"
+    },
+    "scenario_set_schema_version": {
+      "const": "japan-fiscal-scenario-set/1.0.0"
+    },
+    "contract_versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter",
+        "capability",
+        "claim",
+        "handoff",
+        "result_artifact",
+        "scenario_schema"
+      ],
+      "properties": {
+        "handoff": {
+          "const": "japan-fiscal-scenario-handoff/1.0.0"
+        },
+        "result_artifact": {
+          "const": "japan-fiscal-scenario-result/2.0.0"
+        },
+        "scenario_schema": {
+          "const": "japan-fiscal-scenario-schema/1.0.0"
+        },
+        "capability": {
+          "const": "japan-fiscal-scenario-capability/1.0.0"
+        },
+        "claim": {
+          "const": "japan-fiscal-claim-contract/1.0.0"
+        },
+        "adapter": {
+          "const": "japan-fiscal-scenario-adapter/1.0.0"
+        }
+      }
+    },
+    "set_id": {
+      "$ref": "#/$defs/id"
+    },
+    "assumption_source": {
+      "$ref": "#/$defs/assumptionSource"
+    },
+    "document_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scenario_id",
+          "family",
+          "assumption_set_hash",
+          "explicit_assumption_concepts"
+        ],
+        "properties": {
+          "scenario_id": {
+            "$ref": "#/$defs/id"
+          },
+          "family": {
+            "$ref": "#/$defs/family"
+          },
+          "assumption_set_hash": {
+            "$ref": "#/$defs/sha256"
+          },
+          "explicit_assumption_concepts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/assumptionConcept"
+            },
+            "description": "assumption を置いた concept（昇順）。"
+          }
+        }
+      }
+    },
+    "cells": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scenario_id",
+          "model",
+          "horizon",
+          "case_id",
+          "artifact_kind",
+          "rejection_code",
+          "concepts"
+        ],
+        "properties": {
+          "scenario_id": {
+            "$ref": "#/$defs/id"
+          },
+          "model": {
+            "$ref": "#/$defs/model"
+          },
+          "horizon": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "case_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z-]*\\.h[1-9][0-9]*$",
+            "description": "<scenario_id>.<model の _ を - にしたもの>.h<horizon>。"
+          },
+          "artifact_kind": {
+            "enum": [
+              "result",
+              "rejection"
+            ]
+          },
+          "rejection_code": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "enum": [
+                  "not_adopted",
+                  "missing_required_assumption",
+                  "conversion_not_implemented"
+                ]
+              }
+            ]
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/assumptionConcept"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$",
+      "description": "小文字・数字・ハイフン（先頭は英小文字、64 文字以下）。handoff bundle のファイル名と run manifest の path に使う。"
+    },
+    "assumptionSource": {
+      "type": "string",
+      "enum": [
+        "user",
+        "preset",
+        "fixture",
+        "analysis"
+      ],
+      "description": "assumption の出所。user（人が入力）・preset（DME が配布する既定集合）・fixture（テスト用の合成値）・analysis（分析で導いた値）。PAP の本番 run は user か preset を使う（PAP ADR 0019）。"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "RFC 8785 正準 JSON（またはファイルのバイト列）の SHA-256。"
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "low_growth_high_rates",
+        "fiscal_consolidation",
+        "financial_repression",
+        "high_growth_productivity",
+        "jgb_funding_cost"
+      ]
+    },
+    "model": {
+      "type": "string",
+      "enum": [
+        "ramsey",
+        "rbc",
+        "solow",
+        "islm",
+        "adas",
+        "new_keynesian",
+        "var",
+        "mundell_fleming",
+        "keen",
+        "sim",
+        "capex_credit_cycle"
+      ]
+    },
+    "assumptionConcept": {
+      "type": "string",
+      "enum": [
+        "growth_path",
+        "productivity_growth",
+        "policy_rate",
+        "long_rate_funding_condition",
+        "government_spending",
+        "tax",
+        "primary_balance",
+        "inflation",
+        "cb_jgb_absorption"
+      ]
+    }
+  }
+}

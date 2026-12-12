@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Yuki-Watanabe7/DME/blob/develop/schemas/dme-run-manifest-v1.schema.json",
   "title": "DME run manifest (dme-run-manifest/v1)",
-  "description": "DME が所有する batch run の manifest。1ファイル=1回の dme コマンド実行（run）を表し、コマンドの artifact ディレクトリ（simulation/solow/ や quality/）に最後に書かれる。artifact sink（S3）では <prefix>/runs/<run_id>/ 配下に artifact の後に置かれ、run の commit marker になる（manifest の無い run prefix は未完了で canonical ではない）。パスは出力ディレクトリからの相対パスのみで、ホストの絶対パス・secret・自由記述のエラーメッセージを含まない。DME 側の実装は src/batch/run_manifest.jl。詳細は docs/deployment/batch_container.md と docs/adr/0026-batch-artifact-retention-and-image-publication.md を参照。",
+  "description": "DME が所有する batch run の manifest。1ファイル=1回の dme コマンド実行（run）を表し、コマンドの artifact ディレクトリ（simulation/solow/・quality/・japan-fiscal/）に最後に書かれる。artifact sink（S3）では <prefix>/runs/<run_id>/ 配下に artifact の後に置かれ、run の commit marker になる（manifest の無い run prefix は未完了で canonical ではない）。パスは出力ディレクトリからの相対パスのみで、ホストの絶対パス・secret・自由記述のエラーメッセージを含まない。DME 側の実装は src/batch/run_manifest.jl。詳細は docs/deployment/batch_container.md と docs/adr/0026-batch-artifact-retention-and-image-publication.md を参照。",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -68,13 +68,13 @@
       "required": ["name", "model", "arguments"],
       "properties": {
         "name": {
-          "enum": ["simulate", "quality-export"]
+          "enum": ["simulate", "quality-export", "japan-fiscal"]
         },
         "model": {
           "oneOf": [{"type": "null"}, {"enum": ["solow"]}]
         },
         "arguments": {
-          "description": "実効オプション値（既定値を含む）。キーは CLI のオプション名。--out・--run-id・--artifact-sink は環境固有のため含めない。",
+          "description": "実効オプション値（既定値を含む）。キーは CLI のオプション名。--out・--run-id・--artifact-sink・--input-store は環境固有のため含めない。japan-fiscal では fre-artifact と scenario-set がそれぞれ入力文書の記録 {source: filesystem|s3, location: s3://<bucket>/<key> または null（ホストのパスは記録しない）, sha256: sha256:<64 桁の 16 進>（文書のバイト列）, bytes} になる（docs/cli.md）。",
           "type": "object",
           "propertyNames": {
             "pattern": "^[a-z][a-z-]*$"
@@ -192,7 +192,8 @@
             "pattern": "^[a-z][a-z0-9_-]*(/[a-z][a-z0-9_.-]*)*\\.json$"
           },
           "schema": {
-            "enum": ["dme-simulation/v1", "julia-quality-export/v1"]
+            "description": "artifact の契約。japan-fiscal の handoff bundle（japan-fiscal/handoff/ 配下）は全ファイルが bundle の版 japan-fiscal-scenario-handoff/1.0.0 になる（各ファイル自体の契約は bundle の index.json が示す）。",
+            "enum": ["dme-simulation/v1", "julia-quality-export/v1", "japan-fiscal-scenario-handoff/1.0.0"]
           },
           "sha256": {
             "type": "string",
