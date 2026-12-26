@@ -395,6 +395,22 @@ PAP repins, applies and confirms admission there. Until then, RunTask stays
 refused for the old digest. The record is in
 [ADR 0026 revision 5](../adr/0026-batch-artifact-retention-and-image-publication.md).
 
+Later main commits were published the same way for PAP. PAP's 2026-12-21 rescan
+found a HIGH finding with an AL2023 fix (`shadow-utils`, ALAS2023-2026-3631) in
+the digest then pinned, `sha256:1de414c1e55d4e191625694a833320108969deb30a7b91b39ddfd208b566088a`
+from source `73f97c2d` (DME #319). It was replaced by a rebuild of source
+`32555a028d19ece91824e1f22262ff0d9cf8ba81` at digest
+`sha256:b3267171e9971a0c6031b3f901dc3a130ecccf348b4a5ec7e29d1fbf4ed596d4`.
+[Publication 51873342869](https://github.com/Yuki-Watanabe7/DME/actions/runs/51873342869)
+passed tests and all ten steps, now including `dme japan-fiscal`, before push and
+after the exact ECR pull. Its COMPLETE scan has no findings, and there are no
+exceptions. Its [unchanged publication JSON](evidence/issue319/native-ecr-al2023-production.json)
+records `shadow-utils` `4.9-12.amzn2023.0.5` in `os_packages`. The values were
+handed off in [DME #319](https://github.com/Yuki-Watanabe7/DME/issues/319#issuecomment-8081197719).
+PAP repins, applies and rescans. Until then, RunTask stays refused for the old
+digest. The record is in
+[ADR 0026 revision 6](../adr/0026-batch-artifact-retention-and-image-publication.md).
+
 ## Representative resource profile
 
 Measured on 2026-09-30 with the Julia 1.12.6 image built from this Dockerfile on
@@ -447,12 +463,14 @@ not used for admission.
   two representative commands. This does not establish AWS execution of every
   DME model or optional live-provider path. Future runs and image updates must
   continue to pass PAP's admission and operating limits; follow-up is PAP #42.
-- The replacement image from DME #307 is due for rescan by
-  2026-12-03T08:23:45Z (30 days after its scan). Its rebuild is due 90 days after
-  its ECR push, around 2027-02-01. PAP admission fixes the exact time from the
-  push. At publication the repository's compressed upper bound was 2,886,700,433
-  bytes against PAP's 3,000,000,000-byte operating envelope. Check current
-  capacity before any additional publication.
+- The replacement image from DME #319 is due for rescan by
+  2027-01-25T01:15:30Z (30 days after its scan). Its rebuild is due 90 days after
+  its ECR push (completed at 2026-12-26T01:15:07Z in the workflow log), around
+  2027-03-26. PAP admission fixes the exact time from the push. At publication
+  the repository's compressed upper bound was 2,911,304,242 bytes against PAP's
+  3,000,000,000-byte operating envelope. Check current capacity before any
+  additional publication. The earlier deadlines of the DME #307 image are
+  historical.
 - Julia patch releases, including fixes to its bundled libraries, are not picked
   up by a rebuild; they need a change that moves CI, the Dockerfile and every
   `Manifest.toml` together. A3 is to be judged again when Julia 1.14.0 is released

@@ -242,6 +242,29 @@ Apple Silicon 上の Rosetta で（`JULIA_NUM_THREADS=1,0` を付けて）実行
    スクリプトの最終行（`DME batch container verification passed`）を出しており、結果は有効である。publish workflow は
    検証を pipe せずに実行するので影響を受けない。
 
+**公開結果（2026-12-26）。** #320 の merge commit `32555a028d19ece91824e1f22262ff0d9cf8ba81` を
+[本番公開 51873342869](https://github.com/Yuki-Watanabe7/DME/actions/runs/51873342869)で公開した。`Pkg.test()` と、
+push 前・exact ECR pull 後の全10段（`japan-fiscal` を含む）を通過した。digest は
+`sha256:b3267171e9971a0c6031b3f901dc3a130ecccf348b4a5ec7e29d1fbf4ed596d4`、base は
+`2023-minimal@sha256:115cd96018a95d1e173735e9f947986b0fe2bd6015e4e3f6e9dea9130f303c65`（Amazon Linux 2023.12.20261219）で、
+#319 が確認した base と同じである。[未加工の公開証跡](../deployment/evidence/issue319/native-ecr-al2023-production.json)には、
+次が記録されている。
+
+- scan は COMPLETE（`2026-12-26T01:15:30Z`）で、finding は 0 件（HIGH/CRITICAL も 0）。例外なし。production / approved。
+- `os_packages`（95 件）の `shadow-utils` は `4.9-12.amzn2023.0.5` で、ALAS2023-2026-3631 の修正版と一致した。
+- 旧 digest との OS package の差分は `shadow-utils`（`4.9-12.amzn2023.0.4` → `.0.5`）・`system-release`・
+  `amazon-linux-repo-cdn` の 3 件だけ。glibc 2.34、Julia 1.13.1 と同梱ライブラリは変わらない。
+
+ECR 圧縮 image は 728,086,215 bytes。公開時点の repository image size 合計（上限）は 2,911,304,242 bytes で、PAP の
+3,000,000,000 bytes の運用上限内に収まった。digest・source commit・publish run は
+[#319](https://github.com/Yuki-Watanabe7/DME/issues/319#issuecomment-8081197719)で PAP へ handoff した。DME 側の rebuild・
+公開・評価・handoff はこれで完了した。PAP 側の repin（`aws/desired-state/phase-1b/dme.tfvars`・`image-admission.json`）、
+Phase 1B の DME の apply、`rescan` は PAP の作業である。それまでは、旧 digest に対する RunTask の拒否が残る。
+
+A9 の rescan 期限は scan 完了の30日後の `2027-01-25T01:15:30Z`。rebuild 期限は ECR の push 時刻から90日後で、
+push の完了は workflow log で `2026-12-26T01:15:07Z` なので、2027-03-26 頃になる。正確な時刻は PAP admission が
+ECR の push 時刻から決める。
+
 ### 改訂 5（2026-11-03、[#307](https://github.com/Yuki-Watanabe7/DME/issues/307)）: 公開 digest の OS package inventory を A8 evidence に記録する
 
 **背景。** PAP の 2026-10-25 の rescan（[40239693645](https://github.com/Yuki-Watanabe7/personal-analytics-platform/actions/runs/40239693645)、
