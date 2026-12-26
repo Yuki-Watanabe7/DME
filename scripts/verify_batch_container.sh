@@ -25,13 +25,17 @@
 #   5. no repository-only content (tests, docs, .git, .env) in the image
 #   6. non-interactive: --help succeeds with stdin closed
 #   7. read-only root filesystem with only the artifact volume mounted:
-#      `simulate solow --periods 120` and `quality-export` complete without any
-#      stderr output, on the host CPU and with a generic CPU target and strict
-#      cache loading (no runtime precompilation), within PAP's 0.5 vCPU / 2 GiB;
-#      each run
+#      `simulate solow --periods 120`, `quality-export` and `japan-fiscal run`
+#      complete without any stderr output, on the host CPU and with a generic CPU
+#      target and strict cache loading (no runtime precompilation), within PAP's
+#      0.5 vCPU / 2 GiB; each run
 #      manifest records the source commit and image version, matches the artifact
-#      bytes, and contains no host or container path
-#   8. exit codes: unsupported model -> 2, unwritable artifact volume -> 4
+#      bytes, and contains no host or container path. `japan-fiscal` reads the
+#      synthetic fixtures mounted read-only at /inputs (the image has no tests):
+#      `validate-scenario-set` writes nothing, and the bundle of `run` lists the
+#      same cases, artifact kinds and rejection codes as that report
+#   8. exit codes: unsupported model -> 2, missing scenario set -> 2, existing
+#      japan-fiscal output -> 2 without changing it, unwritable artifact volume -> 4
 #   9. artifact sink (read-only root, artifact volume and /tmp scratch): the run
 #      bundle is published to <prefix>/runs/<run-id>/ with the manifest last, and a
 #      reused run id is refused without overwriting
@@ -82,6 +86,17 @@ if [ -z "$version" ]; then
     project_version="$(sed -n 's/^version = "\(.*\)"$/\1/p' "$repo_root/Project.toml" | head -1)"
     version="${project_version}+${revision:0:12}"
 fi
+
+# Synthetic inputs for `dme japan-fiscal` (test/fixtures/README.md, ADR 0028).
+# The image has no tests, so steps 7 and 8 mount this directory read-only.
+jf_fixtures="$repo_root/test/fixtures/japan_fiscal"
+jf_fre="fre_acceptance/primary-fy2103/artifact.json"
+jf_set="scenario_set/example.json"
+for path in "$jf_fre" "$jf_set"; do
+    [ -f "$jf_fixtures/$path" ] || { echo "missing Japan fiscal fixture: $jf_fixtures/$path" >&2; exit 2; }
+done
+jf_inputs=(--mount "type=bind,src=$jf_fixtures,dst=/inputs,readonly")
+jf_run_args=(japan-fiscal run --fre-artifact "/inputs/$jf_fre" --scenario-set "/inputs/$jf_set")
 
 # Pinned so that a sink check never changes behavior between runs.
 sink_image="versity/versitygw:v1.8.0"
@@ -232,6 +247,7 @@ dme_run --entrypoint /bin/sh "$image" -c \
 step "6. non-interactive CLI"
 dme_run "$image" --help </dev/null >/dev/null || fail "--help failed with stdin closed"
 dme_run "$image" simulate solow --help </dev/null >/dev/null || fail "simulate --help failed"
+dme_run "$image" japan-fiscal --help </dev/null >/dev/null || fail "japan-fiscal --help failed"
 
 step "7. read-only root filesystem with only the artifact volume"
 artifacts="$(new_volume_dir)"
@@ -275,6 +291,75 @@ if [[ "$revision" =~ ^[0-9a-f]{40}$ ]]; then
 fi
 echo "run bundles: $(jq -r .run_id "$artifacts/simulation/solow/run-manifest.json"), $(jq -r .run_id "$artifacts/quality/run-manifest.json")"
 
+# `japan-fiscal run` writes a bundle of many files. Its manifest lists every one,
+# index.json last, records each input by digest, and its cases must be exactly
+# the ones validate-scenario-set reported for the same scenario set.
+check_japan_fiscal() {
+    local root="$1" report="$2"
+    local manifest="$root/japan-fiscal/run-manifest.json"
+    [ -f "$manifest" ] || fail "missing $manifest"
+    jq -e --arg version "$version" \
+        --arg fre "sha256:$(sha256_of "$jf_fixtures/$jf_fre")" \
+        --arg set "sha256:$(sha256_of "$jf_fixtures/$jf_set")" '
+        def local_input($sha): .source == "filesystem" and .location == null and .sha256 == $sha;
+        .manifest_schema == "dme-run-manifest/v1" and .status == "succeeded"
+        and .exit_code == 0 and .failure == null
+        and .image.version == $version and .publication.sink == "filesystem"
+        and .command.name == "japan-fiscal"
+        and (.command.arguments["fre-artifact"] | local_input($fre))
+        and (.command.arguments["scenario-set"] | local_input($set))
+        and (.artifacts | length) > 1
+        and .artifacts[-1].path == "japan-fiscal/handoff/index.json"' \
+        "$manifest" >/dev/null || fail "$manifest does not describe the japan-fiscal run"
+    local listed present sha path
+    listed="$(jq -r '.artifacts[].path' "$manifest" | LC_ALL=C sort)"
+    present="$(cd "$root" && find japan-fiscal -type f ! -path japan-fiscal/run-manifest.json | LC_ALL=C sort)"
+    [ "$listed" = "$present" ] || fail "$manifest does not list exactly the files of the bundle"
+    while read -r sha path; do
+        [ "$(sha256_of "$root/$path")" = "$sha" ] || fail "$path does not match its run manifest entry"
+    done < <(jq -r '.artifacts[] | "\(.sha256) \(.path)"' "$manifest")
+    if [[ "$revision" =~ ^[0-9a-f]{40}$ ]]; then
+        jq -e --arg revision "$revision" \
+            '.source.commit == $revision and .source.commit_origin == "environment"' \
+            "$manifest" >/dev/null || fail "$manifest does not record source commit $revision"
+    fi
+    if grep -rEq "/var/lib/dme|/inputs/|$work_dir|/home/|/Users/|s3://" "$root/japan-fiscal"; then
+        fail "the japan-fiscal bundle or its manifest records a filesystem path or URI"
+    fi
+    jq -S -c '[.cases[] | {case_id, artifact_kind: .summary.artifact_kind,
+            rejection_code: (.summary.rejection_code // null)}] | sort_by(.case_id)' \
+        "$root/japan-fiscal/handoff/index.json" >"$work_dir/jf-cases.json"
+    jq -S -c '[.cells[] | {case_id, artifact_kind, rejection_code}] | sort_by(.case_id)' \
+        "$report" >"$work_dir/jf-cells.json"
+    cmp -s "$work_dir/jf-cases.json" "$work_dir/jf-cells.json" ||
+        fail "the japan-fiscal bundle's cases differ from the validate-scenario-set report"
+}
+# validate-scenario-set prints one line of JSON, runs no model and writes nothing.
+# The fixture has both results and rejections, so `run` really executes models.
+if ! dme_run "${readonly_run[@]}" "${jf_inputs[@]}" "$image" japan-fiscal validate-scenario-set \
+    --scenario-set "/inputs/$jf_set" </dev/null >"$work_dir/jf-report.json" 2>"$work_dir/jf-stderr.log"; then
+    cat "$work_dir/jf-stderr.log" >&2
+    fail "japan-fiscal validate-scenario-set failed"
+fi
+[ ! -e "$artifacts/japan-fiscal" ] || fail "validate-scenario-set wrote to the artifact volume"
+if ! dme_run "${readonly_run[@]}" "${jf_inputs[@]}" "$image" "${jf_run_args[@]}" \
+    </dev/null 2>>"$work_dir/jf-stderr.log"; then
+    cat "$work_dir/jf-stderr.log" >&2
+    fail "japan-fiscal run failed"
+fi
+if [ -s "$work_dir/jf-stderr.log" ]; then
+    cat "$work_dir/jf-stderr.log" >&2
+    fail "a successful japan-fiscal command wrote to stderr"
+fi
+[ "$(wc -l <"$work_dir/jf-report.json")" -eq 1 ] || fail "validate-scenario-set did not print one line"
+jq -e --arg set "sha256:$(sha256_of "$jf_fixtures/$jf_set")" '
+    .report_schema_version == "japan-fiscal-scenario-set-report/1.0.0" and .status == "valid"
+    and .document_sha256 == $set
+    and any(.cells[]; .artifact_kind == "result") and any(.cells[]; .artifact_kind == "rejection")' \
+    "$work_dir/jf-report.json" >/dev/null || fail "unexpected validate-scenario-set report"
+check_japan_fiscal "$artifacts" "$work_dir/jf-report.json"
+echo "japan-fiscal: $(jq '.cells | length' "$work_dir/jf-report.json") cells validated and run; bundle $(jq -r .run_id "$artifacts/japan-fiscal/run-manifest.json")"
+
 # Same-host verification cannot detect builder-specific native package images.
 # Limit CPU features to the portable baseline and require the shipped caches;
 # an invalid/missing cache must fail rather than be regenerated at runtime.
@@ -282,12 +367,15 @@ echo "run bundles: $(jq -r .run_id "$artifacts/simulation/solow/run-manifest.jso
     # Independent output ensures an earlier successful run cannot mask failure.
     artifacts="$(new_volume_dir)"
     generic_run=(--read-only --cpus 0.5 --memory 2g
-        --mount "type=bind,src=$artifacts,dst=/var/lib/dme/artifacts"
+        --mount "type=bind,src=$artifacts,dst=/var/lib/dme/artifacts" "${jf_inputs[@]}"
         --entrypoint julia "$image" --startup-file=no --cpu-target=generic
         --compiled-modules=strict /usr/local/bin/dme)
-    for command in simulate quality-export; do
-        cli_args=("$command")
-        [ "$command" != simulate ] || cli_args+=(solow --periods 120)
+    for command in simulate quality-export japan-fiscal; do
+        case "$command" in
+            simulate) cli_args=(simulate solow --periods 120) ;;
+            japan-fiscal) cli_args=("${jf_run_args[@]}") ;;
+            *) cli_args=("$command") ;;
+        esac
         if ! dme_run "${generic_run[@]}" "${cli_args[@]}" </dev/null 2>"$work_dir/generic-stderr.log"; then
             cat "$work_dir/generic-stderr.log" >&2
             fail "$command could not use precompiled caches with generic CPU features"
@@ -306,7 +394,8 @@ echo "run bundles: $(jq -r .run_id "$artifacts/simulation/solow/run-manifest.jso
             "$artifacts/quality/quality-export.json" >/dev/null ||
             fail "generic-CPU quality export does not record source commit $revision"
     fi
-    echo "generic CPU, strict shipped caches, 0.5 vCPU / 2 GiB: both representative commands passed"
+    check_japan_fiscal "$artifacts" "$work_dir/jf-report.json"
+    echo "generic CPU, strict shipped caches, 0.5 vCPU / 2 GiB: simulate, quality-export and japan-fiscal run passed"
 )
 
 step "8. exit codes"
@@ -315,6 +404,21 @@ dme_run "$image" simulate unsupported </dev/null >/dev/null 2>&1
 status=$?
 set -e
 [ "$status" -eq 2 ] || fail "unsupported model exited $status, expected 2"
+set +e
+dme_run "${jf_inputs[@]}" "$image" japan-fiscal validate-scenario-set \
+    --scenario-set /inputs/scenario_set/missing.json </dev/null >/dev/null 2>&1
+status=$?
+set -e
+[ "$status" -eq 2 ] || fail "a missing scenario set exited $status, expected 2"
+# Step 7 left a japan-fiscal bundle in $artifacts; a second run must refuse it.
+jf_manifest_sha="$(sha256_of "$artifacts/japan-fiscal/run-manifest.json")"
+set +e
+dme_run "${readonly_run[@]}" "${jf_inputs[@]}" "$image" "${jf_run_args[@]}" </dev/null >/dev/null 2>&1
+status=$?
+set -e
+[ "$status" -eq 2 ] || fail "an existing japan-fiscal output exited $status, expected 2"
+[ "$(sha256_of "$artifacts/japan-fiscal/run-manifest.json")" = "$jf_manifest_sha" ] ||
+    fail "a refused japan-fiscal run changed the existing run manifest"
 readonly_volume="$(new_volume_dir)"
 set +e
 dme_run --read-only --mount "type=bind,src=$readonly_volume,dst=/var/lib/dme/artifacts,readonly" \

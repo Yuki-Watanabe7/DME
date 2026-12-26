@@ -96,7 +96,7 @@ publish a new immutable image, then review its admission in PAP.
 
 `JULIA_PKG_PRECOMPILE_AUTO=0` controls automatic package-manager precompilation;
 it does not prevent `using DME` from regenerating an unusable cache. Verification
-therefore also runs both representative commands with `--cpu-target=generic`
+therefore also runs `simulate solow`, `quality-export` and `japan-fiscal run` with `--cpu-target=generic`
 and `--compiled-modules=strict`, which requires existing precompiled files
 ([Julia command-line switches](https://docs.julialang.org/en/v1/manual/command-line-interface/#Command-line-switches-for-Julia)).
 The checks retain read-only root/depot and PAP's 0.5 vCPU / 2 GiB budget.
@@ -244,13 +244,22 @@ vendor update after a fresh build, glibc version, and a certificate-verified
 Downloads.jl HTTPS request with read-only root plus `/tmp` scratch; (4) UID/GID 10001, a
 read-only project and depot for that user, and `/bin/sh`, `chown` and `chmod` for
 PAP's volume-prep init container; (5) no tests, docs, examples, `.git` or `.env`
-in the image; (6) `--help` with stdin closed; (7) `simulate solow --periods 120`
-and `quality-export` with a read-only root and only the artifact volume, first on
+in the image; (6) `--help`, `simulate solow --help` and `japan-fiscal --help` with
+stdin closed; (7) `simulate solow --periods 120`, `quality-export` and
+`japan-fiscal run` with a read-only root and only the artifact volume, first on
 the host CPU and then with a generic CPU target and strict shipped-cache loading,
 both within 0.5 vCPU / 2 GiB, with no stderr output (so no runtime precompilation),
 and run manifests that match the
 artifact bytes, record the source commit and image version, and contain no
-filesystem path; (8) exit codes `2` and `4`; (9) the
+filesystem path. `japan-fiscal` reads the synthetic fixtures under
+`test/fixtures/japan_fiscal/` (an FRE acceptance artifact and the example scenario
+set), mounted read-only at `/inputs` because the image has no tests:
+`validate-scenario-set` prints one report line and writes nothing, the run manifest
+lists every bundle file with `index.json` last and records both inputs by digest,
+and the bundle's cases, artifact kinds and rejection codes equal the report's;
+(8) exit codes: `2` for an unsupported model, a missing scenario set, and an
+existing `japan-fiscal` output (left unchanged), and `4` for an unwritable artifact
+volume; (9) the
 artifact sink against a throwaway S3-compatible server
 (`versity/versitygw:v1.8.0`): publication order, byte-for-byte equality with the
 local bundle, and refusal to overwrite on a reused run id; (10) a task stop in

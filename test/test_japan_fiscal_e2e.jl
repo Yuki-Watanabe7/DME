@@ -258,6 +258,8 @@ const _JFE_HANDOFF_SCHEMA = jf_load_schema("japan-fiscal-scenario-handoff-v1.sch
             generated_at = _JFE_GENERATED_AT,
             negative_source_case_id = _JFE_NEGATIVE_SOURCE,
         )
+        # 書いた UID 以外も読める（mktempdir の 0700 を残さない。Issue #319）
+        Sys.iswindows() || @test filemode(dir) & 0o777 == 0o755
         moved = joinpath(mktempdir(), "moved")
         mv(dir, moved)
         bundle = load_japan_fiscal_handoff(moved)

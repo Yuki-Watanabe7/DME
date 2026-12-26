@@ -39,6 +39,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Build and verify the same image contract
+        # An explicit bash shell runs with -o pipefail, so a failed verification is
+        # not hidden behind tee's exit status (the default shell has no pipefail).
+        shell: bash
         env:
           DOCKERFILE_PATH: ${{ matrix.dockerfile }}
           BASE_OS: ${{ matrix.base }}
@@ -58,7 +61,7 @@ jobs:
               image_contract_verification: "passed_all_10_steps",
               package_cache_portability: {build_cpu_target: "sysimage",
                 runtime_cpu_target: "generic", compiled_modules: "strict",
-                commands: ["simulate solow --periods 120", "quality-export"],
+                commands: ["simulate solow --periods 120", "quality-export", "japan-fiscal run"],
                 readonly_root: true, cpu_limit: 0.5, memory_limit_bytes: 2147483648,
                 result: "passed"},
               publication_status: "not_published", ecr_scan: "not_run"}' > image-contract.json

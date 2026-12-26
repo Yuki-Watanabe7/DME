@@ -190,6 +190,58 @@ Julia の version を上げる場合は CI・`Manifest.toml`（root / test / doc
 
 ## 改訂
 
+### 改訂 6（2026-12-26、[#319](https://github.com/Yuki-Watanabe7/DME/issues/319)）: `dme japan-fiscal` を image 契約の検証に加え、`shadow-utils` の修正版で rebuild する
+
+**背景。** PAP の ADR 0017 admission の rescan（[50733570995](https://github.com/Yuki-Watanabe7/personal-analytics-platform/actions/runs/50733570995)、
+2026-12-21T05:14Z）で、pin 中の `sha256:1de414c1e55d4e191625694a833320108969deb30a7b91b39ddfd208b566088a`
+（source `73f97c2d`、[本番公開 49044763371](https://github.com/Yuki-Watanabe7/DME/actions/runs/49044763371)、push 2026-12-13）に
+HIGH 1 CVE / 1 finding が検出された。CVE-2026-150246（`shadow-utils`、ALAS2023-2026-3631、修正版
+`shadow-utils-4.9-12.amzn2023.0.5`、2026-12-15）で、push 時の scan では 0 件だった。修正版が repository にあるので、
+PAP ADR 0017 §4 step 1 により例外ではなく rebuild で置き換える。admission が `fail` のため、置き換えまで DME の RunTask は
+起動できない。30日期限は 2027-01-20T05:14Z で、PAP の repin と apply を含む。source commit ごとの tag は immutable で、
+同じ source の rebuild は新しい deployable identity にならない（PAP ADR 0017 §3）ので、main に新しい commit が要る。
+
+`1de414c1` の公開時、image 契約の検証（全10段）が実行したのは `simulate solow` と `quality-export` だけで、
+#316・#317 で入った `dme japan-fiscal` は検査されていなかった。PAP #248 への handoff では、ECR から pull した digest を
+Apple Silicon 上の Rosetta で（`JULIA_NUM_THREADS=1,0` を付けて）実行し、`--help` と `validate-scenario-set` を確かめて補った。
+
+**決定。**
+
+1. `scripts/verify_batch_container.sh` に `dme japan-fiscal` を加える。段の数は10のまま変えない。
+   - (6) `japan-fiscal --help` が stdin を閉じた状態で成功する。
+   - (7) image は tests を含まないので、`test/fixtures/japan_fiscal/` の合成 fixture（ADR 0028。FRE acceptance artifact と
+     scenario set の例）を `/inputs` に読み取り専用でマウントする。`validate-scenario-set` と `run` を、read-only root・
+     artifact volume のみ・0.5 vCPU / 2 GiB・stderr 出力なしで実行する。`run` はホスト CPU と、generic CPU・strict cache
+     loading の両方で行う。確かめる内容は次のとおり。
+     - `validate-scenario-set` は report を1行で出し、artifact volume に何も書かない。
+     - run manifest が bundle の全ファイルを `index.json` を最後に列挙し、sha256 がファイルと一致する。
+     - 2つの入力を digest で記録し、source commit と image version を記録している。
+     - bundle と manifest がパスも URI も含まない。
+     - bundle の case・artifact kind・rejection code が report と一致する。
+     - fixture が result と rejection の両方を含むので、model が実際に実行される。
+   - (8) 存在しない scenario set と、既存の `japan-fiscal` 出力への再実行が exit 2 になる。既存の出力は変わらない。
+
+   publish workflow は push 前と exact ECR pull 後の両方でこの検証を実行するので、`japan-fiscal` も native amd64 で
+   検査される。手元の Rosetta 実行で補う必要はなくなる。
+2. OCI label の description に `dme japan-fiscal` を加える。動作と契約は変えない。
+3. Dockerfile の base・recipe・package の選び方は変えない。既存の `microdnf upgrade -y`（A5）で修正版が入る。この改訂を
+   main にマージした後の main commit を通常の production publish で公開し、次を確かめてから #319 で PAP に handoff する。
+   - build の base が Amazon Linux `2023.12.20261215` 以降であること
+   - `os_packages` の `shadow-utils` が `4.9-12.amzn2023.0.5` 以上であること
+   - 新 digest の scan が COMPLETE で、HIGH/CRITICAL が 0 であること
+
+   旧 digest の evidence は書き換えない。
+4. handoff bundle のディレクトリ（`<out>/japan-fiscal/handoff/`）の mode を 0755 にする。bundle は一時ディレクトリへ
+   書いてから `mv` で確定させるが、その一時ディレクトリを `mktempdir` が 0700 で作るため、確定後も書いた UID
+   （image では 10001）以外は bundle を読めなかった。ほかの artifact のディレクトリは 0755 で、ファイルは 0644 である。
+   1 の検査を Linux の runner で実行して判明した。S3 sink への publish は DME 自身が読むので影響を受けないが、
+   artifact volume を別の UID で読む利用者には読めない。内容・hash・公開経路は変えない。
+5. `.github/workflows/batch-image-contract.yml` の検証 step に `shell: bash` を明示する。shell を指定しない `run:` は
+   `bash -e` で実行され pipefail が無いので、`verify_batch_container.sh … | tee` は検証が失敗しても `tee` の終了コード 0 で
+   成功になっていた。この改訂の最初の CI（4 の不具合で 7 段が失敗）がそれに当たる。それ以前の run はいずれも
+   スクリプトの最終行（`DME batch container verification passed`）を出しており、結果は有効である。publish workflow は
+   検証を pipe せずに実行するので影響を受けない。
+
 ### 改訂 5（2026-11-03、[#307](https://github.com/Yuki-Watanabe7/DME/issues/307)）: 公開 digest の OS package inventory を A8 evidence に記録する
 
 **背景。** PAP の 2026-10-25 の rescan（[40239693645](https://github.com/Yuki-Watanabe7/personal-analytics-platform/actions/runs/40239693645)、

@@ -677,7 +677,8 @@ end
 """
 `build_japan_fiscal_handoff` の結果（`相対パス => JSON 値`）を `dir` へ正準 JSON で書く。`dir` は
 存在してはならない。同じ親ディレクトリの一時ディレクトリへ全ファイルを書いてから `mv` で確定させる
-（途中で失敗した bundle を残さない）。`dir` を返す。
+（途中で失敗した bundle を残さない）。`dir` を返す。`dir` の mode は他の artifact のディレクトリと同じ 0755
+にする（`mktempdir` は 0700 で作るので、そのままでは書いた UID 以外が bundle を読めない。Issue #319）。
 """
 function _jf_write_handoff_files(dir::AbstractString, files::AbstractDict)
     ispath(dir) && throw(
@@ -689,6 +690,7 @@ function _jf_write_handoff_files(dir::AbstractString, files::AbstractDict)
     mkpath(parent)
     tmp = mktempdir(parent; prefix = ".jf-handoff-", cleanup = false)
     try
+        chmod(tmp, 0o755)
         for rel in sort(collect(keys(files)))
             _jf_atomic_write(
                 joinpath(tmp, split(rel, '/')...),
