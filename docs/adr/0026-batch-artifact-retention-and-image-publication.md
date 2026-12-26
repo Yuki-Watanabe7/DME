@@ -231,6 +231,16 @@ Apple Silicon 上の Rosetta で（`JULIA_NUM_THREADS=1,0` を付けて）実行
    - 新 digest の scan が COMPLETE で、HIGH/CRITICAL が 0 であること
 
    旧 digest の evidence は書き換えない。
+4. handoff bundle のディレクトリ（`<out>/japan-fiscal/handoff/`）の mode を 0755 にする。bundle は一時ディレクトリへ
+   書いてから `mv` で確定させるが、その一時ディレクトリを `mktempdir` が 0700 で作るため、確定後も書いた UID
+   （image では 10001）以外は bundle を読めなかった。ほかの artifact のディレクトリは 0755 で、ファイルは 0644 である。
+   1 の検査を Linux の runner で実行して判明した。S3 sink への publish は DME 自身が読むので影響を受けないが、
+   artifact volume を別の UID で読む利用者には読めない。内容・hash・公開経路は変えない。
+5. `.github/workflows/batch-image-contract.yml` の検証 step に `shell: bash` を明示する。shell を指定しない `run:` は
+   `bash -e` で実行され pipefail が無いので、`verify_batch_container.sh … | tee` は検証が失敗しても `tee` の終了コード 0 で
+   成功になっていた。この改訂の最初の CI（4 の不具合で 7 段が失敗）がそれに当たる。それ以前の run はいずれも
+   スクリプトの最終行（`DME batch container verification passed`）を出しており、結果は有効である。publish workflow は
+   検証を pipe せずに実行するので影響を受けない。
 
 ### 改訂 5（2026-11-03、[#307](https://github.com/Yuki-Watanabe7/DME/issues/307)）: 公開 digest の OS package inventory を A8 evidence に記録する
 
