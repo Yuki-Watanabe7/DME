@@ -90,7 +90,7 @@ test 側の version を入れるため、経路ごとに別 version が使われ
 |--------|------|
 | **JET.jl**（push/PRのfast lane） | 数値計算コード・動的 JSON 応答を扱うコードでの誤検知が多く、fast lane（push/PR毎）に組み込むと CI が不安定化するリスクがある。Issue #211 で「必要になった時点」として正式導入したが、fast lane ではなく schedule/workflow_dispatch の **slow lane**（[`.github/workflows/quality-slow.yml`](../../.github/workflows/quality-slow.yml)）専用とすることでこのリスクを回避した。詳細は [§5.5](#55-jetjl-slow-laneissue-211) |
 | **BenchmarkTools.jl**（push/PRのfast lane） | CI runner 上の絶対実行時間はノイズが大きく、push/PR 毎に測っても意味のある信号にならないうえ、通常CIの所要時間を押し上げる。Issue #212 で slow lane（**weekly** schedule / workflow_dispatch）専用として導入した。回帰判定は advisory で、PR 必須の performance gate にはしない。詳細は [§5.6](#56-benchmarktoolsjl-slow-laneissue-212) |
-| **Documenter.jl**（push/PRのfast lane） | `ci.yml` は `paths-ignore: docs/**, **/*.md` を持つため docs-only 変更を検査できず、また `src/**` 変更のたびに fast lane へビルドを足すと通常CIの所要時間を押し上げる。Issue #213 で、`docs/**`・`src/**`・`**/*.md` の変更で起動する**専用 workflow**（[`.github/workflows/docs.yml`](../../.github/workflows/docs.yml)）として導入した。`ci` job とは別 job のため通常CIは遅くならない。詳細は [§5.7](#57-documenterjl-docs-laneissue-213) |
+| **Documenter.jl**（push/PRのfast lane） | `ci.yml` の `pull_request` トリガーは `paths-ignore: docs/**, **/*.md` を持つため docs-only の PR を検査できず（main への `push` は全件走るが docs のビルドは含まない）、また `src/**` 変更のたびに fast lane へビルドを足すと通常CIの所要時間を押し上げる。Issue #213 で、`docs/**`・`src/**`・`**/*.md` の変更で起動する**専用 workflow**（[`.github/workflows/docs.yml`](../../.github/workflows/docs.yml)）として導入した。`ci` job とは別 job のため通常CIは遅くならない。詳細は [§5.7](#57-documenterjl-docs-laneissue-213) |
 | **Aqua.jl の `persistent_tasks`** | DME は JuMP・Ipopt・Plots など重量級のバイナリ依存を持つ。このチェックは独立した一時プロジェクトで DME を再解決・再プリコンパイルするサブプロセスを spawn するため、メインテストプロセスと同時実行時に CI ランナーのメモリ/CPU 制約でサブプロセスが完了前にクラッシュし、CI が不安定化する（ローカルでは安定して成功する）。`test/test_quality.jl` で `persistent_tasks = false` により無効化 |
 
 ---
@@ -288,7 +288,8 @@ DME は Documenter.jl を **公開サイトの生成器ではなく docstring �
 
 fast lane にも slow lane にも属さず、`docs/**`・`src/**`・`**/*.md` の変更で起動する専用
 workflow（[`.github/workflows/docs.yml`](../../.github/workflows/docs.yml)）で実行する
-（`ci.yml` は `paths-ignore: docs/**, **/*.md` を持ち docs-only 変更を検査しないため）。
+（`ci.yml` の `pull_request` トリガーは `paths-ignore: docs/**, **/*.md` を持ち docs-only の PR を
+検査しないため。main への `push` は全件走るが docs のビルドは含まない）。
 
 ```bash
 # 0. docs 環境を用意する（初回のみ）

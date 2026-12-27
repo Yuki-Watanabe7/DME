@@ -4,8 +4,9 @@ name: Docs
 #
 # ## なぜ ci.yml とも quality-slow.yml とも別の workflow なのか
 #
-#   - `ci.yml`（fast lane）は `paths-ignore: docs/** , **/*.md` を持つため、docs のみの
-#     変更は現状まったく CI 検査を受けない。job を足しても workflow 単位のトリガー条件は
+#   - `ci.yml`（fast lane）の `pull_request` トリガーは `paths-ignore: docs/** , **/*.md` を
+#     持つため、docs のみの PR は CI 検査を受けない（main への `push` は全件走るが、docs の
+#     ビルドは含まない）。job を足しても workflow 単位のトリガー条件は
 #     変えられないので、別 workflow が必要（Issue #213 設計上の注意
 #     「docs-only変更が既存CIのpaths-ignoreで完全に検査対象外にならないよう、
 #     別workflowの必要性を検討する」への回答）。

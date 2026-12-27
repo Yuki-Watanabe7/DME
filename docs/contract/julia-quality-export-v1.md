@@ -1137,6 +1137,17 @@ upload する設計にはしない（テスト失敗・coverage 失敗の run �
 実行結果」を指す1つの Artifact にする。過去の run 結果を履歴として保持する用途は本 contract の
 対象外 — §1「1ファイル=1コミットに対する1回の実行」）。
 
+**main のすべての commit に公開する**: `ci.yml` の `push`（`branches: [main]`）トリガーには
+`paths-ignore` を付けない。docs-only の変更で Julia 環境構築を省くのは `pull_request`
+トリガーだけにとどめる。consumer の software-quality-dashboard は、main の head commit を
+解決し、その commit の `push` run と `dme-julia-quality-v1-<sha>` を exact commit で取得する。
+古い commit へ fallback はしない。そのため、push run の無い commit（docs-only の merge など）が
+main の head にある間は、収集が `JuliaWorkflowRunNotFoundError` で失敗し続ける。
+実際に 2026-12-26 には `fb34cae2` でそうなった。
+docs-only の merge でも CI が 1 回走る（10〜20 分）が、main の head に必ず Artifact がある
+ことを優先する。`push` トリガーに `paths-ignore`・`paths` を戻す場合は、consumer 側の
+commit 解決も同時に変える必要がある。
+
 **Artifact と workflow run/job の対応**: Artifact 自体は GitHub Actions の
 Artifacts API（`GET /repos/{owner}/{repo}/actions/artifacts`）を通じて、それを生成した
 workflow run（`workflow_run.id`）と構造的に紐づく。quality export の JSON 内に
@@ -1233,8 +1244,9 @@ CI 環境の baseline は、この実行の Artifact をダウンロードして
 [`.github/workflows/docs.yml`](../../.github/workflows/docs.yml) は §8.1 の fast lane 実装を
 踏襲するが、以下の点が異なる。
 
-- **なぜ独立した workflow なのか**: `ci.yml`（fast lane）は `paths-ignore: docs/**, **/*.md`
-  を持つため、docs のみの変更は現状まったく CI 検査を受けない。workflow 単位のトリガー条件は
+- **なぜ独立した workflow なのか**: `ci.yml`（fast lane）の `pull_request` トリガーは
+  `paths-ignore: docs/**, **/*.md` を持つため、docs のみの PR は CI 検査を受けない（main への
+  `push` は §8.1 のとおり全件走るが、docs のビルドは含まない）。workflow 単位のトリガー条件は
   job を足しても変えられないので別 workflow が必要（Issue #213 設計上の注意
   「docs-only変更が既存CIのpaths-ignoreで完全に検査対象外にならないよう、別workflowの
   必要性を検討する」への回答）。一方 `quality-slow.yml`（schedule/workflow_dispatch のみ）へ
