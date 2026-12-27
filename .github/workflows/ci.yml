@@ -1,5 +1,11 @@
 name: CI
 
+# docs-only の変更で Julia 環境構築を省くのは PR だけにする。main への push は変更内容に
+# 関わらず毎回走らせ、main のすべての commit に品質Export Artifact
+# （dme-julia-quality-v1-<sha>）を公開する。software-quality-dashboard は main の head
+# commit の Artifact を exact commit で取得するため、docs-only の merge で push run が
+# 無いと、その commit が head の間ずっと収集が失敗する（2026-12-26 の fb34cae2）。
+# 詳細: docs/contract/julia-quality-export-v1.md §8.1
 on:
   pull_request:
     branches: [main]
@@ -9,11 +15,7 @@ on:
       - 'LICENSE'
   push:
     branches: [main]
-    paths-ignore:
-      - 'docs/**'
-      - '**/*.md'
-      - 'LICENSE'
-      
+
 permissions:
   contents: read
 
