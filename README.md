@@ -2,6 +2,8 @@
 
 動学的マクロ経済モデルを Julia で実装したパッケージです。
 
+[図で見るDMEの概要](https://yuki-watanabe7.github.io/DME/overview.html)（約5分）では、設備投資の例を通して、DMEの目的、分析の流れ、システム構成を紹介します。
+
 モデルの数値解法にとどまらず、以下を一つの共通 API で扱えます。
 
 - **モデル計算**: 定常状態・移行経路・シミュレーション・インパルス応答（IRF）
@@ -373,7 +375,7 @@ julia --project=. scripts/quality_export.jl   # 既定出力先: artifacts/quali
 ```
 
 `src/**/*.jl` の docstring から API リファレンスをビルドして検査することもできます
-（Documenter.jl。GitHub Pages へは公開せず、docstring のビルド検査に使います。
+（Documenter.jl は docstring のビルド検査に使います。生成した API リファレンスは GitHub Pages への公開対象外です。
 [ADR 0017](docs/adr/0017-documenter-adoption-and-docs-quality-export.md)）。
 
 ```bash
