@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DMEで条件を変えて経済の動きを比較する仕組みを、設備投資と日本財政の例から図でたどるシステム概要。">
+<link rel="icon" href="data:,">
+<title>DME｜マクロ経済シミュレーションの仕組み</title>
+<style>
+:root {
+  --ink:#102443; --blue:#214fd2; --teal:#007267; --muted:#465c76;
+  --line:#d4deed; --mist:#f2f6fc; --ice:#e5ecff; --mint:#e2f5ef;
+  --font:"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;
+}
+* {box-sizing:border-box}
+html {scroll-padding-top:70px}
+body {margin:0; font:16px/1.8 var(--font); color:var(--ink); line-break:strict; overflow-wrap:anywhere}
+h1,h2,h3,p,ul,figure,dl,dd {margin:0}
+h1,h2,h3 {line-height:1.45; letter-spacing:-.03em; text-wrap:pretty}
+a {color:inherit; text-underline-offset:4px}
+a:hover {color:var(--blue)}
+button {cursor:pointer; font:inherit; color:inherit}
+:focus-visible {outline:3px solid #f79737; outline-offset:4px}
+svg {display:block; max-width:100%}
+.wrap {width:min(1140px,90%); margin:auto}
+header {position:sticky; top:0; z-index:5; background:#fffffff7; border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.print,.row,.metric,.stamp {display:flex; align-items:center}
+.bar,.row {justify-content:space-between; gap:16px}
+.bar {min-height:68px}
+.brand {gap:10px; font:800 25px Arial,sans-serif; letter-spacing:-1px; text-decoration:none}
+.brand span {font:600 14px var(--font); letter-spacing:.03em; padding-left:13px; border-left:1px solid #c7d1df; color:var(--muted)}
+nav {gap:clamp(18px,2.4vw,38px)}
+nav a,.print {font-size:14px; font-weight:600; text-decoration:none}
+nav a {padding:20px 0; position:relative}
+nav a[aria-current] {color:var(--blue)}
+nav a[aria-current]::after {content:""; position:absolute; inset:auto 0 -1px; height:3px; background:currentColor}
+.print {gap:8px; padding:5px 15px; background:white; border:1px solid #c6d1e1; border-radius:7px}
+.print:hover {background:var(--mist)}
+.intro {background:linear-gradient(113deg,#f6f9ff,#e7efff); border-bottom:1px solid var(--line)}
+.hero {display:grid; grid-template-columns:1fr 1.16fr; gap:4%; align-items:center; padding-block:clamp(52px,5.4vw,82px)}
+.eyebrow,.kicker {color:var(--blue); font-weight:700; font-size:14px; letter-spacing:.06em; display:flex; align-items:center; gap:12px}
+.eyebrow::before,.kicker::before {content:""; width:30px; height:3px; background:currentColor}
+h1 {font-size:clamp(34px,3.95vw,53px); line-height:1.32; letter-spacing:-.055em; margin:20px 0 23px}
+h1 span {color:var(--blue)}
+.lead {max-width:27em; font-size:clamp(16px,1.34vw,18px); line-height:1.95}
+.jump {display:inline-flex; align-items:center; gap:18px; font-weight:700; background:var(--blue); color:white; text-decoration:none; padding:12px 20px; border-radius:8px; margin-top:29px; font-size:15px}
+.jump:hover {background:#15379a; color:white}
+.plot {background:#102747; color:white; border-radius:19px; padding:25px 28px 22px; box-shadow:0 15px 35px #1027471a}
+.plot figcaption {font-weight:700; font-size:19px; letter-spacing:-.02em}
+.plot .row {flex-wrap:wrap; gap:10px}
+.metric {gap:3px; background:#071c37; border-radius:8px; padding:3px}
+.metric button {background:transparent; border:none; border-radius:6px; font-size:13px; font-weight:600; padding:4px 11px; color:#ccdaee}
+.metric button[aria-pressed=true] {background:white; color:#102747}
+.plot svg {width:100%; margin:12px 0 2px; overflow:visible}
+.plot svg text {fill:#c9d9ef; font:14px var(--font); font-variant-numeric:tabular-nums}
+.legend {display:grid; gap:6px; font-size:14px}
+.legend div {display:flex; gap:10px; align-items:center}
+.legend div::before {content:""; width:25px; border-top:3px dashed #74e0e3}
+.legend div+div::before {border-top:3px solid #ffba72}
+.legend b {margin-left:auto; font:700 17px Arial; color:#74e0e3}
+.legend div+div b {color:#ffba72}
+.note,.plot small {font-size:13px; color:var(--muted); line-height:1.7}
+.plot small {color:#c2d3e9; display:block; border-top:1px solid #395171; margin-top:14px; padding-top:12px}
+section {padding-block:64px}
+h2 {font-size:clamp(26px,2.6vw,36px); margin:10px 0 26px}
+h3 {font-size:20px}
+p {text-wrap:pretty}
+.sub {color:var(--muted); max-width:52em; margin:-10px 0 26px}
+.route {display:grid; grid-template-columns:1fr 38px 1fr 38px 1fr 38px 1fr; align-items:center; text-align:center}
+.arrow {color:var(--blue); font-size:24px; font-weight:500; line-height:1.2; text-align:center}
+.route article {display:grid; justify-items:center; gap:6px}
+.route svg {height:68px; width:96px; color:var(--blue); margin-bottom:6px; stroke:currentColor; stroke-width:2.3; stroke-linejoin:round; stroke-linecap:round; fill:none}
+.route p {font-size:15px; color:var(--muted)}
+.readout {margin-top:30px; background:var(--mist); padding:20px 26px; border-radius:10px; display:flex; gap:24px; align-items:center}
+.readout strong {color:var(--blue); flex:none}
+.readout p {border-left:1px solid #becbe0; padding-left:24px}
+.soft {background:var(--mist)}
+.tri {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px}
+.pipeline {display:grid; grid-template-columns:1fr 42px 1fr 42px 1fr 42px 1fr}
+.pipeline article {padding:20px; background:white; border:1px solid var(--line); border-radius:12px}
+.pipeline .arrow {align-self:center}
+.pipeline b,.boundary b,.scale b,.case b {display:block; color:var(--blue); font-size:14px; margin-bottom:8px}
+.pipeline h3 {font-size:18px}
+.pipeline p,.box p,.scale p,.case p,.edge p {font-size:15px; margin-top:7px; color:var(--muted)}
+.pipeline .hyp {border:2px solid var(--blue); background:#eef3ff}
+.pipeline .result {background:var(--mint); border-color:#acd9ce}
+.result b,.case b {color:var(--teal)}
+.rule {margin-top:20px; display:flex; gap:12px; align-items:baseline; font-size:15px}
+.rule strong {color:var(--blue); flex:none}
+.system {display:grid; grid-template-columns:1fr 1.35fr 1fr; gap:30px; align-items:stretch}
+.stack {display:grid; gap:16px; position:relative}
+.box {border:1px solid var(--line); background:white; border-radius:12px; padding:22px}
+.box h3 {font-size:18px}
+.core {display:grid; align-content:center; background:#143563; border-radius:14px; padding:26px; text-align:center; color:white; position:relative}
+.core h3 {font-size:22px; margin-bottom:15px}
+.core p {color:#d7e6fa; font-size:14px; margin-top:14px}
+.core div {background:#244879; padding:10px 5px; margin:4px 0; border-radius:6px; font-size:15px}
+.core div b {color:#94ebea; margin-right:12px}
+.stack:first-child::after,.stack:last-child::before {
+  content:"→"; position:absolute; right:-28px; width:26px; text-align:center;
+  top:calc(50% - 15px); color:var(--blue); font-size:21px
+}
+.stack:last-child::before {right:auto; left:-28px}
+.boundary {display:grid; grid-template-columns:1fr 1fr; margin-top:24px; gap:26px}
+.boundary p {font-size:15px; border-top:2px solid var(--line); padding-top:16px}
+.boundary b {margin-bottom:3px}
+.network {display:grid; grid-template-columns:1fr 52px .85fr 52px 1fr; align-items:center}
+.edge {display:grid; gap:16px}
+.edge div {background:white; padding:16px 20px; border-radius:10px; border:1px solid var(--line)}
+.edge strong {display:block; font-size:16px}
+.edge small,.platform small {font:13px/1.4 ui-monospace,monospace; color:var(--muted)}
+.edge p {margin-top:4px; font-size:14px}
+.hub {background:var(--blue); text-align:center; color:white; padding:30px 12px; border-radius:14px}
+.hub h3 {font:700 28px Arial; letter-spacing:-.5px}
+.hub p {font-size:15px; margin-top:7px}
+.platform {margin-top:20px; display:flex; justify-content:center; align-items:center; gap:18px; padding:15px; border:1px dashed #9dafca; border-radius:10px; font-size:15px}
+.platform small {color:var(--ink)}
+.scale {border-top:1px solid #bdcbe0; padding-top:18px}
+.scale b {margin-bottom:4px}
+.case {border:1px solid var(--line); border-radius:15px; padding:26px 30px; margin-top:32px; background:linear-gradient(115deg,#f1faf7,#fff)}
+.case h3 {font-size:22px}
+.case .route {margin:20px 0; text-align:left; grid-template-columns:1fr 34px 1fr 34px 1fr}
+.case .route div {background:white; border:1px solid #cbe2dd; border-radius:9px; padding:14px 18px; align-self:stretch; font-size:15px}
+.case .arrow {color:var(--teal)}
+.case b {margin-bottom:3px}
+.limits {display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:24px}
+.limits div {border-left:3px solid var(--blue); padding-left:18px}
+.limits div+div {border-left:3px dashed #768399}
+.limits p {font-size:15px; margin-top:5px}
+footer {border-top:1px solid var(--line); padding-block:24px; font-size:14px; background:var(--mist)}
+summary {cursor:pointer; font-weight:600}
+details p {margin-top:12px}
+footer a {color:var(--blue); display:inline-block; margin-right:14px}
+.stamp {justify-content:space-between; margin-top:16px; color:var(--muted); font-size:13px}
+@media screen and (max-width:1040px) {
+  .hero {grid-template-columns:1fr 1.1fr; gap:3%}
+  .plot {padding:22px}
+  h1 {font-size:3.9vw}
+  .pipeline {grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr}
+  .pipeline article,.box {padding:16px}
+  .system {grid-template-columns:1fr 1.2fr 1fr}
+  .core {padding:18px 12px}
+  .core div b {display:block; margin:0}
+}
+@media screen and (max-width:900px) {
+  .brand span {display:none}
+  .hero {grid-template-columns:1fr; gap:32px; padding-block:44px}
+  .hero .lead {max-width:36em}
+  h1 {font-size:clamp(32px,6.5vw,52px)}
+  .plot {width:100%; max-width:640px; justify-self:center}
+  .route,.pipeline,.system,.network,.case .route {grid-template-columns:1fr; gap:10px}
+  .route article {grid-template-columns:90px 1fr; text-align:left; justify-items:start; gap:3px 15px}
+  .route svg {grid-row:span 2; align-self:center; margin:0}
+  .route:not(.case .route) .arrow {justify-self:start; width:90px}
+  .arrow {transform:rotate(90deg); justify-self:center}
+  .stack:first-child::after,.stack:last-child::before {content:none}
+  .core::before,.core::after {content:"↓"; position:absolute; top:-37px; color:var(--blue); font-size:21px; left:calc(50% - 11px)}
+  .core::after {top:auto; bottom:-37px}
+  .system {gap:36px}
+  .stack {grid-template-columns:1fr 1fr}
+  .core div b {display:inline; margin-right:10px}
+  .network .edge {grid-template-columns:1fr 1fr 1fr}
+  .platform {flex-direction:column; text-align:center; gap:6px}
+  .case .route div {text-align:center}
+  .tri {gap:16px}
+}
+@media screen and (max-width:700px) {
+  header {position:static}
+  html {scroll-padding-top:10px}
+  .bar {flex-wrap:wrap; padding-top:13px; gap:6px}
+  .brand span {display:inline}
+  nav {order:3; justify-content:space-between; width:100%; gap:4px}
+  nav a {padding:8px 0 11px; font-size:13px}
+  .print {font-size:13px; padding:4px 10px}
+  section {padding-block:42px}
+  .hero {padding-block:36px}
+  .plot {padding:19px 16px}
+  .plot svg text {font-size:17px}
+  .plot figcaption {font-size:17px}
+  .legend {font-size:13px}
+  .legend div {gap:7px}
+  .legend b {white-space:nowrap}
+  .legend div::before {width:18px}
+  .legend b {font-size:15px}
+  .eyebrow {font-size:12px; letter-spacing:.02em}
+  h1 {font-size:clamp(29px,8.2vw,45px)}
+  h2 {font-size:25px}
+  .tri,.limits,.boundary,.network .edge,.stack {grid-template-columns:1fr}
+  .readout,.rule {display:block; padding:16px}
+  .rule {padding:0}
+  .readout p {padding:0; border:none; margin-top:6px}
+  .case {padding:20px}
+  .case h3 {font-size:20px}
+  .stamp {align-items:start; gap:12px}
+  .stamp a {white-space:nowrap; margin:0}
+}
+@media print {
+  @page {size:A4; margin:13mm}
+  * {print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  body {font-size:10pt}
+  header {position:static}
+  .wrap {width:100%}
+  .bar {min-height:12mm}
+  nav,.print,.jump,.stamp a,.metric button[aria-pressed=false] {display:none}
+  .hero {grid-template-columns:1fr 1.1fr; padding:9mm 0}
+  h1 {font-size:24pt}
+  h2 {font-size:18pt; margin-bottom:14px}
+  .lead {font-size:11pt}
+  .plot {box-shadow:none; padding:14px}
+  .plot figcaption,.legend {font-size:10pt}
+  .plot svg text {font-size:16px}
+  section {padding-block:7mm; break-inside:avoid}
+    #process,#network,#cases {break-before:page}
+  #process,#structure {zoom:.9}
+  section {padding-block:5mm}
+  .pipeline article {padding:9px}
+  .pipeline h3,.box h3 {font-size:11pt}
+  .system .stack {gap:9px}
+  .core h3 {margin-bottom:7px; font-size:12pt}
+  .core div {padding:5px}
+  .core p {margin-top:5px}
+  .boundary p {padding-top:8px}
+  .sub {margin-bottom:17px}
+  .rule {margin-top:12px}
+  .boundary p,.box p,.pipeline p,.rule {font-size:9.5pt}
+  .edge div {padding:16px}
+  .network {margin-block:32px}
+  .network .edge p,.boundary p {font-size:10.5pt}
+  .platform {margin-block:26px}
+  .hero {gap:14px}
+  .eyebrow {font-size:8pt; letter-spacing:0}
+  .plot .row {gap:6px}
+  .plot small,.legend div,.legend b {font-size:9pt}
+  .metric button {padding:2px 6px; font-size:9pt}
+  .system {grid-template-columns:1fr 1.2fr 1fr}
+  .core {padding:12px}
+  .core div b {display:block; margin:0}
+  .hub {padding:18px 6px}
+  .hub p,.edge strong,.edge small,.platform small {font-size:10pt}
+  .boundary,.limits {gap:16px; margin-top:16px}
+  .platform {flex-wrap:wrap; gap:6px 15px; padding:10px}
+  .readout,.case .route div {font-size:10pt}
+  .route svg {height:52px}
+  .route p {font-size:9pt}
+  .case .route {grid-template-columns:1fr 24px 1fr 24px 1fr}
+  .case .route div {padding:12px}
+  .route p,.pipeline p,.case p,.box p,.boundary p,.scale p,.limits p,.edge p,.platform,.rule,.sub {font-size:10pt}
+  .route h3,.pipeline h3,.box h3,.scale h3 {font-size:12pt}
+  .route {grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr}
+  .pipeline {grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr}
+  .network {grid-template-columns:1fr 26px .8fr 26px 1fr}
+  .core div,.core p {font-size:9pt}
+  .box,.pipeline article,.edge div {padding:10px}
+  .readout {padding:12px}
+  .case {padding:16px}
+  footer {break-inside:avoid}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="DME 概要の先頭へ">
+      <svg width="38" height="32" viewBox="0 0 38 32" fill="none" aria-hidden="true">
+        <path d="M2 16h9C21 16 19 5 30 5h5M11 16c10 0 8 11 19 11h5" stroke="#214fd2" stroke-width="3.5"/>
+        <circle cx="33" cy="5" r="4" fill="#214fd2"/><circle cx="33" cy="27" r="4" fill="#008778"/>
+        <circle cx="5" cy="16" r="4" fill="#102443"/>
+      </svg>DME<span>システム概要</span>
+    </a>
+    <nav aria-label="目次">
+      <a href="#top">概要</a><a href="#flow">分析の流れ</a><a href="#structure">構成</a><a href="#network">外部連携</a><a href="#cases">活用例</a>
+    </nav>
+    <button class="print" type="button" onclick="window.print()">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5zM14 9.5h2"/>
+      </svg>印刷
+    </button>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow" lang="en">Dynamic Macroeconomic Models in Julia</div>
+        <h1>経済の「もしも」を、<br><span>同じ基準で比べる。</span></h1>
+        <p class="lead">DMEは、経済の動きを数式で表すモデルを使って、条件を変えたときの影響を試算します。どの仮定が結果の差を生んだか、後からたどれます。</p>
+        <a href="#flow" class="jump">設備投資の例で見る <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="plot" aria-labelledby="chart-title">
+        <div class="row">
+          <figcaption id="chart-title">投資計画の縮小が及ぼす影響</figcaption>
+          <div class="metric" role="group" aria-label="比較する指標">
+            <button type="button" aria-pressed="true">家計消費</button>
+            <button type="button" aria-pressed="false">雇用</button>
+            <button type="button" aria-pressed="false">総産出</button>
+          </div>
+        </div>
+        <div id="chart"><noscript>家計消費は、どちらの仮定でも5四半期後に基準からの下落幅が最大になります。</noscript></div>
+        <div class="legend" aria-live="polite">
+          <div>AI需要と収益の見通しを下方修正<b>−0.227%</b></div>
+          <div>さらに設備投資計画も縮小<b>−0.258%</b></div>
+        </div>
+        <small>右の数値は基準からの最大下落率。仮定に基づく試算例です。</small>
+      </figure>
+    </div>
+  </div>
+  <section id="flow" class="wrap">
+    <div class="kicker">背景と利用例</div>
+    <h2>企業の投資見直しは、家計まで響くのか。</h2>
+    <p class="sub">経済全体の集計値だけでは、影響がどの産業を通って、いつ家計に届くかを見分けにくくなります。そこでDMEでは、企業の投資や資金調達と家計の所得を結びつけたモデルで、波及の経路を追います。</p>
+    <figure>
+      <div class="route">
+        <article>
+          <svg viewBox="0 0 96 68" aria-hidden="true">
+            <rect x="13" y="8" width="57" height="47" rx="5" fill="#e6eeff"/>
+            <path d="M22 46V33h8v13zm15 0V26h8v20zm15 0V19h8v27z" fill="white"/>
+            <path d="M40 11l27 18 13-3 8 19m0-12v12H76" stroke="#00796e" stroke-width="3"/>
+          </svg>
+          <h3>設備投資</h3><p>クラウド企業が計画を縮小</p>
+        </article>
+        <span class="arrow" aria-hidden="true">→</span>
+        <article>
+          <svg viewBox="0 0 96 68" aria-hidden="true">
+            <path d="M10 55V26l19-10v10l20-10v12h9l2-20h10l3 47z" fill="#e6eeff"/>
+            <path d="M18 37h6m8 0h6m8 0h6M18 45h6m8 0h6"/>
+            <rect x="58" y="33" width="24" height="24" rx="4" fill="white" stroke="#00796e"/>
+            <path d="M65 40h10v10H65zM65 29v4m10-4v4m-10 24v4m10-4v4M54 40h4m-4 10h4m24-10h4m-4 10h4" stroke="#00796e"/>
+          </svg>
+          <h3>取引先の受注</h3><p>半導体や製造装置への波及</p>
+        </article>
+        <span class="arrow" aria-hidden="true">→</span>
+        <article>
+          <svg viewBox="0 0 96 68" aria-hidden="true">
+            <circle cx="38" cy="19" r="11" fill="#e6eeff"/>
+            <path d="M14 55v-6c0-22 48-22 48 0v6zm12 0V44m24 11V44" fill="#e6eeff"/>
+            <circle cx="67" cy="40" r="16" fill="white" stroke="#00796e"/>
+            <path d="M60 32l7 9 7-9m-13 9h12m-12 4h12m-6-4v9" stroke="#00796e"/>
+          </svg>
+          <h3>雇用と所得</h3><p>働く人と家計収入の変化</p>
+        </article>
+        <span class="arrow" aria-hidden="true">→</span>
+        <article>
+          <svg viewBox="0 0 96 68" aria-hidden="true">
+            <path d="M17 31L45 8l28 23m-49-5v29h42V26" fill="#e6eeff"/>
+            <path d="M36 55V37h12v18"/>
+            <path d="M55 37h29l-3 22H58z" fill="white" stroke="#00796e"/>
+            <path d="M63 41v-7a6.5 6.5 0 0 1 13 0v7" stroke="#00796e"/>
+          </svg>
+          <h3>家計消費</h3><p>消費への影響がいつ強まるか</p>
+        </article>
+      </div>
+      <figcaption class="readout">
+        <strong>試算の読み方</strong>
+        <p>投資計画も縮小した例では、基準からの落ち込みが最大になるのは総産出が1四半期後、雇用が3四半期後、家計消費が5四半期後です。</p>
+      </figcaption>
+    </figure>
+  </section>
+  <div class="soft">
+    <section class="wrap" id="process">
+      <div class="kicker">分析の流れ</div>
+      <h2>何を見て、どこから仮定を置いたか。</h2>
+      <p class="sub">企業が需要見通しを下げても、投資をいくら削るかは別の問いです。発表を出発点にする場合も、分析者が見込む変化幅を明示します。</p>
+      <div class="pipeline">
+        <article><b>観測</b><h3>何が起きたか</h3><p>需要見通しの下方修正を、発表日と出典とともに記録する。</p></article>
+        <span class="arrow" aria-hidden="true">→</span>
+        <article><b>解釈</b><h3>どう読むか</h3><p>将来の需要への期待が弱まった可能性を考える。</p></article>
+        <span class="arrow" aria-hidden="true">→</span>
+        <article class="hyp"><b>分析者の仮定</b><h3>何を変えるか</h3><p>両方のケースでAI需要と収益への期待を当初10%下げる。片方だけ投資計画も15%削る。</p></article>
+        <span class="arrow" aria-hidden="true">→</span>
+        <article class="result"><b>計算と比較</b><h3>どこに差が出るか</h3><p>モデルに合わせて変化の幅と期間を設定し、条件を変えない場合との差を測る。</p></article>
+      </div>
+      <p class="rule"><strong>比較の基準</strong>冒頭のグラフでは、条件を変えずに計算した値を基準とし、そこからの変化率を示しています。2本の線の開きが、投資計画の追加削減による差です。</p>
+    </section>
+  </div>
+  <section class="wrap" id="structure">
+    <div class="kicker">システム構成</div>
+    <h2>問いに合うモデルを選び、計算の根拠を残す。</h2>
+    <div class="system">
+      <div class="stack">
+        <article class="box"><h3>観測データを整える</h3><p>統計の単位や期間をそろえ、実際の経済とモデルの動きを照合できるようにする。</p></article>
+        <article class="box"><h3>仮定を検査する</h3><p>どの部門に、いつ、どれだけ変化を加えるかを確認し、モデルが扱える入力に変換する。</p></article>
+      </div>
+      <div class="core">
+        <h3>経済を計算する11のモデル</h3>
+        <div><b>長期成長</b>貯蓄と資本の蓄積</div>
+        <div><b>景気・政策</b>金利と物価の反応</div>
+        <div><b>金融・信用</b>債務と設備投資の循環</div>
+        <div><b>統計分析</b>複数の指標の連動</div>
+        <p>目的に応じて使い分け、計算結果を共通の形式に整える。</p>
+      </div>
+      <div class="stack">
+        <article class="box"><h3>差を測って図にする</h3><p>基準からの差、影響の始まり、最大幅や回復時期を調べ、変化をグラフにする。</p></article>
+        <article class="box"><h3>結果を説明する</h3><p>計算結果と前提、限界をまとめる。対応する分析では、AIが根拠に沿って説明文を作る。</p></article>
+      </div>
+    </div>
+    <div class="boundary">
+      <p><b>違うモデルの結果をどう扱うか</b>同じ「金利」でも、政策金利と企業の借入金利では意味が違います。定義と単位を確認し、比較できる範囲を示します。</p>
+      <p><b>結果をどう検証するか</b>設備投資のシナリオでは、実際に適用した条件や採用できなかった入力を記録します。保存した条件を使って計算を再現できます。</p>
+    </div>
+  </section>
+  <div class="soft">
+    <section class="wrap" id="network">
+      <div class="kicker">外部連携と役割分担</div>
+      <h2>観測を受け取り、仮定に基づく試算を渡す。</h2>
+      <p class="sub">日本財政の分析を例に、関連システムとの受け渡しを示します。英字で各システムのリポジトリ名を添えています。</p>
+      <div class="network">
+        <div class="edge">
+          <div><strong>日本の財政状況を整理</strong><small>fiscal-regime-engine</small><p>経済指標から読み取った財政の状態と、その時点の記録を渡す。</p></div>
+          <div><strong>比較する条件を指定</strong><small>分析者</small><p>成長率や金利について、何をどれだけ動かすかを決める。</p></div>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="hub"><h3>DME</h3><p>観測と仮定を分けて保持<br>↓<br>モデル別に試算<br>↓<br>結果と適用範囲を保存</p></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="edge">
+          <div><strong>試算を画面で比較</strong><small>market-analyzer</small><p>保存した結果を読み込み、条件ごとの違いを表示する。</p></div>
+          <div><strong>市場の見方を検討</strong><small>finance-checker</small><p>試算と観測時点の対応を確認し、解釈を検討する材料に使う。</p></div>
+        </div>
+      </div>
+      <div class="platform"><strong>実行を支える基盤</strong><small>personal-analytics-platform</small><span>使用する入力の版を固定し、実行と保存先を管理する。</span></div>
+      <div class="boundary">
+        <p><b>経済統計の提供 ｜ economic-data-provider</b>設備投資や金融環境の分析に使う統計を提供します。DMEは日本の政府統計（e-Stat）や米国の経済データベース（FRED）からもデータを取得できます。</p>
+        <p><b>産業別の試算元 ｜ production-network-engine</b>産業別の生産の推移を、別のモデルによる試算として受け取れます。対象地域を確認し、日本の試算を米国向けモデルに渡そうとすると入力を止めます。</p>
+      </div>
+    </section>
+  </div>
+  <section class="wrap" id="cases">
+    <div class="kicker">活用例と対応範囲</div>
+    <h2>何を確かめたいかで、モデルを選ぶ。</h2>
+    <div class="tri">
+      <article class="scale"><b>産業から家計へ</b><h3>設備投資の影響は続くか</h3><p>冒頭の例に借り換え条件の悪化を加え、資金調達が難しくなると、消費や産出の回復がどれだけ遅れるかを比べます。</p></article>
+      <article class="scale"><b>企業の資金繰り</b><h3>借金への依存は強まるか</h3><p>債務と所得分配の変化を追うモデル（Keen）を使い、企業が本業の利益で利息と元本の返済をどこまで賄えるかを調べます。</p></article>
+      <article class="scale"><b>金融政策</b><h3>利上げの影響はいつ届くか</h3><p>企業が価格を変えるまでの遅れを考慮するモデル（ニューケインジアン）で、利上げ後の生産と物価上昇率の反応を追います。</p></article>
+    </div>
+    <article class="case">
+      <b>日本財政のシナリオ分析</b>
+      <h3>生産性の伸びが高まると、産出はどう動くか。</h3>
+      <div class="route">
+        <div><b>背景として参照</b>日本の財政状態を記録した時点と指標を確認</div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div><b>人が置く条件</b>生産性の伸びが高まると仮定し、変化幅を指定</div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div><b>結果の読み取り</b>技術進歩が成長に及ぼす影響を、ソロー成長モデルで確認</div>
+      </div>
+      <p>財政状態の評価点と、分析者が指定する変化幅は別々に扱います。日本の実績に合わせてモデルを調整するまでは、結果から変化の方向と相対的な時期を読み取ります。日本の政策効果の大きさは推定の対象外です。</p>
+    </article>
+    <div class="limits">
+      <div><strong>現在できること</strong><p>仮定を変えた試算を過去の統計と照合できます。結果を読むときは、どの条件で起こり得る変化かを確認します。</p></div>
+      <div><strong>将来の検討課題</strong><p>新しい統計が届くたびに経済の状態を推定し直し、過去の予測のずれを次の推定に反映する仕組みです。</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <details>
+      <summary>図の出典と設計の根拠</summary>
+      <p>設備投資のグラフは部門別設備投資・信用循環モデルの既定条件で再計算。基準（Sc0）と、期待を下げた場合（Sc1）、投資計画も縮小した場合（Sc2）を比較しています。開始時点を0として20四半期を収録しています。</p>
+      <p><a href="examples/capex_credit_cycle_demo.md">設備投資の試算例</a>
+        <a href="models/capex_credit_cycle_analysis_contract.md">比較条件</a>
+        <a href="models/capex_credit_cycle_causal_graph.md">波及経路</a>
+        <a href="architecture/ai_economist.md">全体構成</a>
+        <a href="adr/0006-cross-model-reasoning-contract.md">モデル間の比較</a>
+        <a href="adr/0010-macro-event-scenario-contract.md">観測と仮定</a>
+        <a href="adr/0014-digital-twin-naming-conditions.md">将来の検討課題</a></p>
+      <p><a href="architecture/pne_sector_output_integration.md">産業別の試算の受け入れ</a>
+        <a href="architecture/japan_fiscal_scenario_capability.md">日本財政の分析範囲</a>
+        <a href="architecture/japan_fiscal_claim_level_contract.md">試算の読み取り方</a>
+        <a href="adr/0030-japan-fiscal-batch-command.md">財政分析の受け渡し</a></p>
+      <p>GitHubでの開発の背景
+        <a href="https://github.com/Yuki-Watanabe7/DME/issues/99">金融不安定性</a>
+        <a href="https://github.com/Yuki-Watanabe7/DME/issues/125">設備投資と信用循環</a>
+        <a href="https://github.com/Yuki-Watanabe7/DME/issues/273">日本財政</a>
+      </p>
+    </details>
+    <div class="stamp"><span>DME · 2026年12月31日版</span><a href="#top">先頭へ ↑</a></div>
+  </div>
+</footer>
+<script>
+// examples/capex_credit_cycle_demo.jl の既定値。Sc1・Sc2 の Sc0 比（%、0〜19 四半期）。
+const indicators = [
+  {
+    name:"家計消費", top:0, step:0.1,
+    outlook:[-0.041731, -0.106263, -0.165934, -0.207509, -0.226583, -0.22697, -0.213443, -0.193136, -0.171181, -0.156053, -0.145641, -0.138485, -0.133608, -0.130326, -0.123667, -0.119139, -0.116101, -0.109537, -0.105058, -0.102037],
+    investment:[-0.042276, -0.11068, -0.176857, -0.229163, -0.256228, -0.258069, -0.238846, -0.207033, -0.173575, -0.144263, -0.123899, -0.109734, -0.099874, -0.093028, -0.083797, -0.077391, -0.072963, -0.065348, -0.063278, -0.061867]
+  },
+  {
+    name:"雇用", top:0, step:0.015,
+    outlook:[-0.017567, -0.03078, -0.035873, -0.034969, -0.030078, -0.024102, -0.018097, -0.013365, -0.009969, -0.009969, -0.009969, -0.009969, -0.009969, -0.009969, -0.008644, -0.008644, -0.008644, -0.0073, -0.0073, -0.0073],
+    investment:[-0.017796, -0.032475, -0.039166, -0.040861, -0.036164, -0.028428, -0.019563, -0.011628, -0.006755, -0.004162, -0.004162, -0.004162, -0.004162, -0.004162, -0.002836, -0.002836, -0.002836, -0.001493, -0.002851, -0.002851]
+  },
+  {
+    name:"総産出", top:0.2, step:0.3,
+    outlook:[-0.616056, -0.634142, -0.514656, -0.411411, -0.297474, -0.182332, -0.07878, 0.003184, 0.058421, 0.083275, 0.081605, 0.046239, 0.012724, -0.016182, -0.035184, -0.047038, -0.052996, -0.063819, -0.08265, -0.085519],
+    investment:[-0.623029, -0.681937, -0.590135, -0.503197, -0.373482, -0.224526, -0.079275, 0.046009, 0.11585, 0.146619, 0.139597, 0.096061, 0.054759, 0.01959, -0.003309, -0.016799, -0.022828, -0.028896, -0.05149, -0.056752]
+  }
+];
+const buttons = document.querySelectorAll('.metric button');
+const values = document.querySelectorAll('.legend b');
+const percent = value => value.toFixed(3).replace('-', '−') + '%';
+
+function showChart(index) {
+  const {name, top, step, outlook, investment} = indicators[index];
+  buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  const x = t => 74 + 406 * t / 19;
+  const y = v => 32 + 151 * (top - v) / (3 * step);
+  const bottom = data => data.indexOf(Math.min(...data));
+  const lines = [outlook, investment].map((data, i) => {
+    const color = i ? '#ffba72' : '#74e0e3';
+    const t = bottom(data);
+    values[i].textContent = percent(data[t]);
+    const points = data.map((v,q) => x(q).toFixed(2) + ',' + y(v).toFixed(2)).join(' ');
+    return `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="3.5"
+      stroke-linejoin="round" stroke-dasharray="${i ? 'none' : '8 5'}"/>
+      <circle cx="${x(t)}" cy="${y(data[t])}" r="5" fill="${color}" stroke="#102747" stroke-width="2"/>`;
+  });
+  const grid = [0,1,2,3].map(i => {
+    const v = top - step*i;
+    const label = v.toFixed(index === 1 ? 3 : 1).replace('-', '−');
+    return `<path stroke="#49607c" d="M74 ${y(v)}H480"/>
+      <text x="63" y="${y(v)+5}" text-anchor="end">${label}%</text>`;
+  });
+  const ticks = [0,4,8,12,16,19].map(t =>
+    `<path stroke="#38526f" d="M${x(t)} 32V183" stroke-dasharray="3 5"/>
+    <text x="${x(t)}" y="205" text-anchor="middle">${t}</text>`);
+  document.getElementById('chart').innerHTML = `
+    <svg viewBox="0 0 500 235" role="img" aria-label="${name}の基準との差。落ち込みが最大になるのは需要見通しの下方修正で${bottom(outlook)}四半期後、投資計画も縮小すると${bottom(investment)}四半期後。">
+      <text x="6" y="16">${name}の基準との差</text>
+      ${grid.join('')}${ticks.join('')}
+      <path d="M74 ${y(0)}H480" stroke="#b3c8e2"/>
+      ${lines.join('')}
+      <text x="277" y="230" text-anchor="middle">開始からの四半期数</text>
+    </svg>`;
+}
+buttons.forEach((button, index) => button.addEventListener('click', () => showChart(index)));
+showChart(0);
+const links = document.querySelectorAll('nav a');
+function markSection() {
+  let current = links[0];
+  for (const link of links) {
+    if (document.querySelector(link.hash).getBoundingClientRect().top <= 95) current = link;
+  }
+  links.forEach(link => link === current ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
+}
+markSection();
+window.addEventListener('scroll', markSection, {passive:true});
+</script>
+</body>
+</html>
