@@ -16,6 +16,7 @@
 | **求解手法** | 離散時間・閉形式（毎期の再帰構造を前向き反復） |
 | **実装ファイル** | `src/models/sfc_sim.jl`（モデル）・`src/analysis/sfc_sim_adapter.jl`（会計 adapter） |
 | **テストファイル** | `test/test_sfc_sim.jl` |
+| **形式検証** | [実数上の会計恒等式の証明と Julia との照合手順](../../formal/README.md) |
 | **出典** | Godley, W. & Lavoie, M. (2007). *Monetary Economics*, 第3章 "The Simplest Model" |
 
 ---

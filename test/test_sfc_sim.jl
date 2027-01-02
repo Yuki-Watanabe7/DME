@@ -48,6 +48,25 @@
         @test all(≈(ss.H; atol = 1e-9), s1.H)
     end
 
+    @testset "simulate（Lean で証明した 2 期の値との照合）" begin
+        # formal/SIM.lean の first_period・second_period。2 期目は前期の富も効く。
+        model = SIMModel(α1 = 3 / 5, α2 = 2 / 5, θ = 1 / 5, G = 20, W = 2)
+        s = simulate(model, 0.0; T = 2)
+        expected = (
+            Y = [500 // 13, 8100 // 169],
+            T = [100 // 13, 1620 // 169],
+            YD = [400 // 13, 6480 // 169],
+            C = [240 // 13, 4720 // 169],
+            H = [160 // 13, 3840 // 169],
+            N = [250 // 13, 4050 // 169],
+        )
+        for (key, values) in pairs(expected)
+            for t in eachindex(values)
+                @test s[key][t] ≈ Float64(values[t]) atol = 1e-12 rtol = 0
+            end
+        end
+    end
+
     @testset "simulate（長期収束）" begin
         ss = steady_state(m)
         s = simulate(m, 0.0; T = 400)
